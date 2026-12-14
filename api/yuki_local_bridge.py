@@ -186,12 +186,24 @@ def generate(file: Optional[UploadFile] = File(None), files: List[UploadFile] = 
              prompt: str = Form(...)):
     """One or more reference photos: send `file` (single, what the app sends) and/or repeat `files`.
     Up to MAX_REFS images are used as identity references."""
-    import vertex_image
     uploads = ([file] if file is not None else []) + list(files or [])
-    uploads = [u for u in uploads if u and u.filename is not None][:MAX_REFS]
+    uploads = [u for u in uploads if u and u.filename is not None]
+    # Check sizes measured by the multipart parser, not only the declared request length.
+    # This runs before copying files or dispatching a paid render.
+    total = 0
+    for upload in uploads:
+        if type(upload.size) is not int or upload.size < 0:
+            return JSONResponse({"status": "error", "error": "reference upload size could not be measured"},
+                                status_code=400)
+        total += upload.size
+        if total > MAX_UPLOAD:
+            return JSONResponse({"status": "error", "error": "reference uploads are too large"},
+                                status_code=413)
+    uploads = uploads[:MAX_REFS]
     if not uploads:
         return JSONResponse({"status": "error", "error": "send at least one reference photo (field `file` or `files`)"},
                             status_code=400)
+    import vertex_image
     os.makedirs(RENDERS, exist_ok=True)
     tmpdir = tempfile.mkdtemp(prefix="yuki-ref-")
     refs = []
