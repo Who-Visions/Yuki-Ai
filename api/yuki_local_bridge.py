@@ -70,6 +70,21 @@ SYSTEM = (
 
 app = FastAPI(title="Yuki local bridge")
 app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["*"], allow_headers=["*"])
+MAX_UPLOAD = int(os.environ.get("YUKI_MAX_UPLOAD_BYTES") or 15 * 1024 * 1024)
+
+
+@app.middleware("http")
+async def origin_guard(request: Request, call_next):
+    """CORS only hides the reply; it does not stop a cross-site POST from spending Vertex credit.
+    Browsers always send Origin on cross-site POSTs, so refuse any non-allowlisted one."""
+    if request.method not in ("GET", "HEAD", "OPTIONS"):
+        origin = request.headers.get("origin")
+        if origin is not None and origin not in ORIGINS:
+            return JSONResponse({"error": "origin not allowed"}, status_code=403)
+        length = request.headers.get("content-length")
+        if length and length.isdigit() and int(length) > MAX_UPLOAD:
+            return JSONResponse({"error": "upload too large"}, status_code=413)
+    return await call_next(request)
 
 
 def _flatten(messages):
@@ -189,4 +204,5 @@ def generate(file: UploadFile = File(...), prompt: str = Form(...)):
 
 if __name__ == "__main__":
     import uvicorn
+    print(f"[yuki-bridge] NOUGEN={NOUGEN} RENDERS={RENDERS} origins={ORIGINS}", flush=True)
     uvicorn.run(app, host="127.0.0.1", port=PORT)
