@@ -29,6 +29,7 @@ RENDER_URL = "http://127.0.0.1:8083"
 PORT = int(os.environ.get("YUKI_BRIDGE_PORT", "8080"))
 ORIGINS = ["http://localhost:8081", "http://127.0.0.1:8081"]
 
+from typing import List, Optional
 from fastapi import FastAPI, File, Form, UploadFile, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -70,6 +71,7 @@ SYSTEM = (
 
 app = FastAPI(title="Yuki local bridge")
 app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["*"], allow_headers=["*"])
+MAX_REFS = int(os.environ.get("YUKI_MAX_REFS") or 4)  # nb3 takes up to 4 character refs
 MAX_UPLOAD = int(os.environ.get("YUKI_MAX_UPLOAD_BYTES") or 15 * 1024 * 1024)
 
 
@@ -180,17 +182,28 @@ async def chat(request: Request):
 
 
 @app.post("/generate")
-def generate(file: UploadFile = File(...), prompt: str = Form(...)):
+def generate(file: Optional[UploadFile] = File(None), files: List[UploadFile] = File(default=[]),
+             prompt: str = Form(...)):
+    """One or more reference photos: send `file` (single, what the app sends) and/or repeat `files`.
+    Up to MAX_REFS images are used as identity references."""
     import vertex_image
+    uploads = ([file] if file is not None else []) + list(files or [])
+    uploads = [u for u in uploads if u and u.filename is not None][:MAX_REFS]
+    if not uploads:
+        return JSONResponse({"status": "error", "error": "send at least one reference photo (field `file` or `files`)"},
+                            status_code=400)
     os.makedirs(RENDERS, exist_ok=True)
-    suffix = os.path.splitext(file.filename or "")[1] or ".jpg"
     tmpdir = tempfile.mkdtemp(prefix="yuki-ref-")
-    ref = os.path.join(tmpdir, "ref" + suffix)
+    refs = []
     try:
-        with open(ref, "wb") as fh:
-            shutil.copyfileobj(file.file, fh)
+        for i, up in enumerate(uploads):
+            suffix = os.path.splitext(up.filename or "")[1] or ".jpg"
+            ref = os.path.join(tmpdir, f"ref{i}{suffix}")
+            with open(ref, "wb") as fh:
+                shutil.copyfileobj(up.file, fh)
+            refs.append(ref)
         saved = vertex_image.generate(prompt, model="nb3", n=1, out_dir=RENDERS,
-                                      aspect="3:4", size="2K", identity=[ref],
+                                      aspect="3:4", size="2K", identity=refs,
                                       prefix="yuki-app-" + time.strftime("%Y%m%d-%H%M%S"))
     except Exception as e:
         return JSONResponse({"status": "error", "error": str(e)[:300]}, status_code=502)
