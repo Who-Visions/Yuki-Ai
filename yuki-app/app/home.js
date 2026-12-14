@@ -1,10 +1,11 @@
 
 import React, { useState } from 'react';
 import {
-    StyleSheet, View, Text, ScrollView, Image, TouchableOpacity,
+    StyleSheet, View, Text, ScrollView, FlatList, Image, TouchableOpacity,
     Dimensions, StatusBar, Alert, useWindowDimensions, TextInput,
     LayoutAnimation, Platform, UIManager
 } from 'react-native';
+import { Image as ExpoImage } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAuth } from '../context/AuthContext';
@@ -682,22 +683,28 @@ export default function HomeScreen() {
                                     <Text style={styles.seeAllText}>See All</Text>
                                 </TouchableOpacity>
                             </View>
-                            <ScrollView
+                            <FlatList
                                 horizontal
+                                data={userImages}
+                                keyExtractor={(img) => String(img.id)}
                                 showsHorizontalScrollIndicator={false}
                                 contentContainerStyle={styles.featuredContainer}
                                 decelerationRate="fast"
-                            >
-                                {userImages.map((img) => (
+                                initialNumToRender={6}
+                                windowSize={5}
+                                removeClippedSubviews={Platform.OS !== 'web'}
+                                renderItem={({ item: img }) => (
                                     <TouchableOpacity
-                                        key={img.id}
                                         style={[styles.featuredCard, { width: featuredCardWidth, height: featuredCardHeight }]}
                                         onPress={() => router.push({ pathname: '/generate', params: { prompt: img.prompt, initialImage: img.uri } })}
                                     >
-                                        <Image
+                                        <ExpoImage
                                             source={{ uri: img.uri }}
                                             style={styles.featuredImage}
-                                            resizeMode="cover"
+                                            contentFit="cover"
+                                            transition={200}
+                                            recyclingKey={String(img.id)}
+                                            cachePolicy="memory-disk"
                                         />
                                         <LinearGradient
                                             colors={['transparent', 'rgba(0,0,0,0.9)']}
@@ -707,8 +714,8 @@ export default function HomeScreen() {
                                             <Text style={[styles.charName, isDesktop && { fontSize: 14 }]} numberOfLines={1}>{img.prompt}</Text>
                                         </View>
                                     </TouchableOpacity>
-                                ))}
-                            </ScrollView>
+                                )}
+                            />
                         </View>
                     )}
 
@@ -720,24 +727,31 @@ export default function HomeScreen() {
                         </TouchableOpacity>
                     </View>
 
-                    <ScrollView
+                    <FlatList
                         horizontal
+                        data={featured}
+                        keyExtractor={(char) => String(char.uniqueId)}
                         showsHorizontalScrollIndicator={false}
                         contentContainerStyle={styles.featuredContainer}
                         decelerationRate="fast"
                         snapToInterval={featuredCardWidth + 16}
-                    >
-                        {featured.map((char) => (
+                        initialNumToRender={6}
+                        maxToRenderPerBatch={6}
+                        windowSize={5}
+                        removeClippedSubviews={Platform.OS !== 'web'}
+                        renderItem={({ item: char }) => (
                             <TouchableOpacity
-                                key={char.uniqueId}
                                 style={[styles.featuredCard, { width: featuredCardWidth, height: featuredCardHeight }]}
                                 onPress={() => handleCharacterPress(char)}
                             >
-                                <Image
+                                <ExpoImage
                                     source={{ uri: char.uri }}
                                     style={styles.featuredImage}
-                                    resizeMode="cover"
-                                    onError={(e) => console.log('Image Load Error:', char.uri, e.nativeEvent.error)}
+                                    contentFit="cover"
+                                    transition={200}
+                                    recyclingKey={String(char.uniqueId)}
+                                    cachePolicy="memory-disk"
+                                    onError={(e) => console.log('Image Load Error:', char.uri, e.error)}
                                 />
                                 <LinearGradient
                                     colors={['transparent', 'rgba(0,0,0,0.9)']}
@@ -751,8 +765,8 @@ export default function HomeScreen() {
                                     <Text style={[styles.tryNowText, isDesktop && { fontSize: 10 }]}>Try Now</Text>
                                 </View>
                             </TouchableOpacity>
-                        ))}
-                    </ScrollView>
+                        )}
+                    />
 
 
 
