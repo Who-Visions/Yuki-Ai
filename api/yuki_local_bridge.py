@@ -79,6 +79,10 @@ MAX_UPLOAD = int(os.environ.get("YUKI_MAX_UPLOAD_BYTES") or 15 * 1024 * 1024)
 async def origin_guard(request: Request, call_next):
     """CORS only hides the reply; it does not stop a cross-site POST from spending Vertex credit.
     Browsers always send Origin on cross-site POSTs, so refuse any non-allowlisted one."""
+    # DNS-rebinding guard: only answer to a loopback Host.
+    host = (request.headers.get("host") or "").rsplit(":", 1)[0].strip("[]").lower()
+    if host not in ("127.0.0.1", "localhost", "::1"):
+        return JSONResponse({"error": "host not allowed"}, status_code=403)
     if request.method not in ("GET", "HEAD", "OPTIONS"):
         origin = request.headers.get("origin")
         if origin is not None and origin not in ORIGINS:
@@ -87,6 +91,24 @@ async def origin_guard(request: Request, call_next):
         if length and length.isdigit() and int(length) > MAX_UPLOAD:
             return JSONResponse({"error": "upload too large"}, status_code=413)
     return await call_next(request)
+
+
+class UploadTooLarge(Exception):
+    pass
+
+
+def _copy_capped(src, dst, budget):
+    """Copy src to dst, raising once more than `budget` bytes are read. Content-Length can be absent
+    (chunked) or lie, so the cap is enforced on the bytes actually read."""
+    used = 0
+    while True:
+        chunk = src.read(1024 * 1024)
+        if not chunk:
+            return used
+        used += len(chunk)
+        if used > budget:
+            raise UploadTooLarge()
+        dst.write(chunk)
 
 
 def _flatten(messages):
@@ -195,16 +217,19 @@ def generate(file: Optional[UploadFile] = File(None), files: List[UploadFile] = 
     os.makedirs(RENDERS, exist_ok=True)
     tmpdir = tempfile.mkdtemp(prefix="yuki-ref-")
     refs = []
+    remaining = MAX_UPLOAD
     try:
         for i, up in enumerate(uploads):
             suffix = os.path.splitext(up.filename or "")[1] or ".jpg"
             ref = os.path.join(tmpdir, f"ref{i}{suffix}")
             with open(ref, "wb") as fh:
-                shutil.copyfileobj(up.file, fh)
+                remaining -= _copy_capped(up.file, fh, remaining)
             refs.append(ref)
         saved = vertex_image.generate(prompt, model="nb3", n=1, out_dir=RENDERS,
                                       aspect="3:4", size="2K", identity=refs,
                                       prefix="yuki-app-" + time.strftime("%Y%m%d-%H%M%S"))
+    except UploadTooLarge:
+        return JSONResponse({"status": "error", "error": "upload too large"}, status_code=413)
     except Exception as e:
         return JSONResponse({"status": "error", "error": str(e)[:300]}, status_code=502)
     finally:
