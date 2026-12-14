@@ -16,6 +16,8 @@ import {
     Monitor, Ghost, X, User
 } from 'lucide-react-native';
 
+const API_URL = process.env.EXPO_PUBLIC_API_URL || "http://127.0.0.1:8080";
+
 
 export default function ResultScreen() {
     const router = useRouter();
@@ -220,7 +222,7 @@ export default function ResultScreen() {
             }
             formData.append('prompt', genPrompt);
 
-            const response = await fetch('https://yuki-ai-4gig-914641083224.us-central1.run.app/generate', {
+            const response = await fetch(`${API_URL}/generate`, {
                 method: 'POST',
                 body: formData,
             });
@@ -328,7 +330,7 @@ export default function ResultScreen() {
             const imageParts = await prepareImages();
 
             // Chat with Yuki first
-            const chatRes = await fetch('https://yuki-ai-4gig-914641083224.us-central1.run.app/v1/chat/completions', {
+            const chatRes = await fetch(`${API_URL}/v1/chat/completions`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
