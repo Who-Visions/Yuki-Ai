@@ -33,3 +33,30 @@ def test_copy_capped_enforces_real_bytes():
     assert b._copy_capped(io.BytesIO(b"a" * 10), out, 10) == 10
     with pytest.raises(b.UploadTooLarge):
         b._copy_capped(io.BytesIO(b"a" * 11), io.BytesIO(), 10)
+
+
+@pytest.mark.parametrize("text,style", [
+    ("turn me into 8-bit", "8bit"), ("make me 16 bit Ryu", "16bit"), ("32bit PS1 Cloud", "32bit"),
+    ("SNES sprite of me", "16bit"), ("Ichigo cosplay", "cosplay"), ("", "cosplay"),
+])
+def test_detect_style(text, style):
+    assert b.detect_style(text) == style
+
+
+def test_style_prompt_wraps_only_bit_styles():
+    assert b.style_prompt("Link in Hyrule", "cosplay") == "Link in Hyrule"
+    for s in ("8bit", "16bit", "32bit"):
+        p = b.style_prompt("Link in Hyrule", s)
+        assert "reference photo" in p and p.endswith("Link in Hyrule")
+
+
+def test_structured_user_words_beat_model_style():
+    obj = b._structured('{"action":"generate","style":"cosplay"}', True, "make me 8-bit")
+    assert obj["style"] == "8bit" and obj["action"] == "generate"
+    assert b._structured('{"action":"chat","style":"weird"}', False, "hi")["style"] == "cosplay"
+
+
+def test_unknown_style_refused():
+    r = client.post("/generate", headers=H, data={"prompt": "x", "style": "64bit"},
+                    files={"file": ("a.jpg", b"x", "image/jpeg")})
+    assert r.status_code == 400

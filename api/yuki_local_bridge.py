@@ -64,7 +64,9 @@ SYSTEM = (
     '"message" (short text to the user), '
     '"action" ("generate" | "chat" | "ask_for_photo"), '
     '"refined_prompt" (a vivid photorealistic cosplay render prompt built from the request), '
-    '"thought" (one line of reasoning). '
+    '"thought" (one line of reasoning), '
+    '"style" ("cosplay" | "8bit" | "16bit" | "32bit"; cosplay unless they ask for a retro/pixel/bit render). '
+    'For a bit style, refined_prompt describes the character and scene only; the render style is added for you. '
     'Use "generate" when a reference photo is attached and the user wants a render; '
     '"ask_for_photo" when they want a render but no photo is attached; otherwise "chat".'
 )
@@ -140,6 +142,42 @@ def _call(url, key, model, messages, timeout=30):
     return text
 
 
+# Render styles beyond photoreal cosplay. Each wraps the subject prompt; the reference photo keeps identity.
+STYLES = {
+    "cosplay": None,
+    "8bit": ("8-bit NES-era pixel art sprite of the person in the reference photo. "
+             "Very low resolution chunky square pixels, limited 4-color-per-sprite palette, flat colors, "
+             "no anti-aliasing, no gradients, simple tiled background, keep their recognizable hair, "
+             "skin tone and outfit colors. Scene: {prompt}"),
+    "16bit": ("16-bit SNES / Genesis era pixel art of the person in the reference photo. "
+              "Crisp pixels, richer 16-64 color palette with dithered shading, detailed sprite with clear "
+              "silhouette, parallax-style layered background, keep their recognizable face, hair and "
+              "outfit. Scene: {prompt}"),
+    "32bit": ("32-bit PS1 / Saturn era render of the person in the reference photo. "
+              "Low-poly 3D model with visible polygon edges, low-resolution affine-warped textures, "
+              "vertex lighting, slight dithering, 320x240 CRT look, pre-rendered style background, "
+              "keep their recognizable likeness. Scene: {prompt}"),
+}
+_STYLE_RX = [("8bit", r"\b8[\s-]?bit\b|\bnes\b"), ("16bit", r"\b16[\s-]?bit\b|\bsnes\b|\bgenesis\b"),
+             ("32bit", r"\b32[\s-]?bit\b|\bps1\b|\bpsx\b|\bplaystation 1\b")]
+
+
+def detect_style(*texts):
+    """First explicit bit style named in the texts, else cosplay."""
+    for t in texts:
+        for name, rx in _STYLE_RX:
+            if t and re.search(rx, t, re.I):
+                return name
+    return "cosplay"
+
+
+def style_prompt(prompt, style):
+    tpl = STYLES.get(style)
+    if not tpl:
+        return prompt
+    return tpl.format(prompt=prompt.strip() or "heroic pose")
+
+
 def _structured(text, has_image, user_text):
     m = re.search(r"\{.*\}", text, re.S)
     obj = {}
@@ -155,10 +193,16 @@ def _structured(text, has_image, user_text):
     obj.setdefault("thought", "")
     if obj.get("action") not in ("generate", "chat", "ask_for_photo"):
         obj["action"] = "chat"
+    # The user's own words win over the model's guess; an unknown value falls back to cosplay.
+    asked = detect_style(user_text)
+    if asked != "cosplay":
+        obj["style"] = asked
+    elif obj.get("style") not in STYLES:
+        obj["style"] = "cosplay"
     # Deterministic rule: a reference image means render; a render ask without one asks for it.
     if has_image and obj["action"] != "chat":
         obj["action"] = "generate"
-    elif has_image and re.search(r"render|generate|cosplay|make|turn", user_text, re.I):
+    elif has_image and re.search(r"render|generate|cosplay|make|turn|\bbit\b|pixel", user_text, re.I):
         obj["action"] = "generate"
     if not has_image and obj["action"] == "generate":
         obj["action"] = "ask_for_photo"
@@ -205,15 +249,20 @@ async def chat(request: Request):
 
 @app.post("/generate")
 def generate(file: Optional[UploadFile] = File(None), files: List[UploadFile] = File(default=[]),
-             prompt: str = Form(...)):
+             prompt: str = Form(...), style: Optional[str] = Form(None)):
     """One or more reference photos: send `file` (single, what the app sends) and/or repeat `files`.
-    Up to MAX_REFS images are used as identity references."""
-    import vertex_image
+    Up to MAX_REFS images are used as identity references. `style`: cosplay (default), 8bit, 16bit, 32bit;
+    when omitted it is read from the prompt text."""
+    if style is not None and style not in STYLES:
+        return JSONResponse({"status": "error", "error": f"unknown style; use one of {sorted(STYLES)}"},
+                            status_code=400)
+    style = style or detect_style(prompt)
     uploads = ([file] if file is not None else []) + list(files or [])
     uploads = [u for u in uploads if u and u.filename is not None][:MAX_REFS]
     if not uploads:
         return JSONResponse({"status": "error", "error": "send at least one reference photo (field `file` or `files`)"},
                             status_code=400)
+    import vertex_image
     os.makedirs(RENDERS, exist_ok=True)
     tmpdir = tempfile.mkdtemp(prefix="yuki-ref-")
     refs = []
@@ -225,9 +274,9 @@ def generate(file: Optional[UploadFile] = File(None), files: List[UploadFile] = 
             with open(ref, "wb") as fh:
                 remaining -= _copy_capped(up.file, fh, remaining)
             refs.append(ref)
-        saved = vertex_image.generate(prompt, model="nb3", n=1, out_dir=RENDERS,
+        saved = vertex_image.generate(style_prompt(prompt, style), model="nb3", n=1, out_dir=RENDERS,
                                       aspect="3:4", size="2K", identity=refs,
-                                      prefix="yuki-app-" + time.strftime("%Y%m%d-%H%M%S"))
+                                      prefix=f"yuki-app-{style}-" + time.strftime("%Y%m%d-%H%M%S"))
     except UploadTooLarge:
         return JSONResponse({"status": "error", "error": "upload too large"}, status_code=413)
     except Exception as e:
@@ -237,7 +286,7 @@ def generate(file: Optional[UploadFile] = File(None), files: List[UploadFile] = 
     if not saved:
         return JSONResponse({"status": "error", "error": "no image returned (safety block or text-only reply)"},
                             status_code=502)
-    return {"status": "success", "image": f"{RENDER_URL}/{os.path.basename(saved[0])}"}
+    return {"status": "success", "style": style, "image": f"{RENDER_URL}/{os.path.basename(saved[0])}"}
 
 
 if __name__ == "__main__":

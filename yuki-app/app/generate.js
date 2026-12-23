@@ -196,7 +196,7 @@ export default function ResultScreen() {
         </ScrollView>
     );
 
-    const runGeneration = async (genPrompt, inputImages) => {
+    const runGeneration = async (genPrompt, inputImages, genStyle) => {
         const imagesToUse = inputImages || attachedImages;
         if (!imagesToUse || imagesToUse.length === 0) {
             setMessages(prev => [...prev, { id: Date.now(), text: "⚠️ No reference photo found for generation.", sender: 'yuki' }]);
@@ -221,6 +221,8 @@ export default function ResultScreen() {
                 formData.append('file', { uri, name, type });
             }
             formData.append('prompt', genPrompt);
+            // cosplay | 8bit | 16bit | 32bit; omitted = the bridge reads it from the prompt
+            if (genStyle) formData.append('style', genStyle);
 
             const response = await fetch(`${API_URL}/generate`, {
                 method: 'POST',
@@ -357,12 +359,14 @@ export default function ResultScreen() {
                 let yukiText = "Let's get this render started!";
                 let yukiAction = "chat";
                 let refinedPrompt = currentPrompt;
+                let yukiStyle;
 
                 try {
                     const yukiJson = JSON.parse(rawContent);
                     yukiText = yukiJson.message;
                     yukiAction = yukiJson.action;
                     refinedPrompt = yukiJson.refined_prompt || currentPrompt;
+                    yukiStyle = yukiJson.style;
                     console.log("🦊 Yuki Logic:", yukiJson.thought);
                 } catch (e) {
                     yukiText = rawContent || yukiText;
@@ -372,7 +376,7 @@ export default function ResultScreen() {
 
                 // 🚀 Agentic Trigger: Let Yuki decide when to start the render
                 if (yukiAction === 'generate' && currentAttachedImages.length > 0) {
-                    await runGeneration(refinedPrompt, currentAttachedImages);
+                    await runGeneration(refinedPrompt, currentAttachedImages, yukiStyle);
                 }
             } else {
                 const errorText = await chatRes.text();
