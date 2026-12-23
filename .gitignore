@@ -35,3 +35,7 @@ venv/
 # OS
 .DS_Store
 Thumbs.db
+
+# The app's own brand art is source, not render output: icon, splash, favicon, logo.
+!yuki-app/assets/
+!yuki-app/assets/**

@@ -7,14 +7,16 @@ import { ChevronLeft, Download, Share2, Trash2, Clock, Image as ImageIcon, Zap, 
 
 const { width } = Dimensions.get('window');
 
-// Sample render history - in production this would come from Firebase
+// Sample render history - in production this would come from Firebase.
+// Rows carry `image` once real renders exist; until then a tinted tile with the initial stands in,
+// so the app builds without any sample image files.
 const RECENT_RENDERS = [
-    { id: '1', character: 'Maomao', date: 'Dec 20, 2024', image: require('../src/assets/renders/maomao.png') },
-    { id: '2', character: 'Ghislaine', date: 'Dec 19, 2024', image: require('../src/assets/renders/ghislaine.png') },
-    { id: '3', character: 'Mikasa', date: 'Dec 18, 2024', image: require('../src/assets/renders/mikasa.png') },
-    { id: '4', character: 'Harley Quinn', date: 'Dec 17, 2024', image: require('../src/assets/renders/harley_quinn.png') },
-    { id: '5', character: 'Jon Snow', date: 'Dec 16, 2024', image: require('../src/assets/renders/jon_snow.png') },
-    { id: '6', character: 'Wonder Woman', date: 'Dec 15, 2024', image: require('../src/assets/renders/wonder_woman.png') },
+    { id: '1', character: 'Maomao', date: 'Dec 20, 2024', tint: '#2E7D6B' },
+    { id: '2', character: 'Ghislaine', date: 'Dec 19, 2024', tint: '#8E3B46' },
+    { id: '3', character: 'Mikasa', date: 'Dec 18, 2024', tint: '#3B4A8E' },
+    { id: '4', character: 'Harley Quinn', date: 'Dec 17, 2024', tint: '#8E3B7A' },
+    { id: '5', character: 'Jon Snow', date: 'Dec 16, 2024', tint: '#4A5560' },
+    { id: '6', character: 'Wonder Woman', date: 'Dec 15, 2024', tint: '#8E6B2E' },
 ];
 
 export default function DashboardScreen() {
@@ -30,7 +32,13 @@ export default function DashboardScreen() {
 
     const renderHistoryItem = ({ item }) => (
         <View style={styles.historyCard}>
-            <Image source={item.image} style={styles.historyImage} />
+            {item.image ? (
+                <Image source={item.image} style={styles.historyImage} />
+            ) : (
+                <LinearGradient colors={[item.tint || '#333', '#141416']} style={[styles.historyImage, styles.historyPlaceholder]}>
+                    <Text style={styles.historyInitial}>{item.character.charAt(0)}</Text>
+                </LinearGradient>
+            )}
             <View style={styles.historyInfo}>
                 <Text style={styles.historyCharacter}>{item.character}</Text>
                 <View style={styles.historyMeta}>
@@ -278,6 +286,15 @@ const styles = StyleSheet.create({
         width: 60,
         height: 60,
         borderRadius: Theme.borderRadius.sm,
+    },
+    historyPlaceholder: {
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    historyInitial: {
+        color: 'rgba(255,255,255,0.9)',
+        fontSize: 24,
+        fontWeight: '700',
     },
     historyInfo: {
         flex: 1,
