@@ -18,6 +18,15 @@ import {
 
 const API_URL = process.env.EXPO_PUBLIC_API_URL || "http://127.0.0.1:8093";  // Yuki bridge; 8080 is NouGenFlix
 
+// Keys match the bridge's /generate `style` values (api/yuki_local_bridge.py STYLES).
+const RENDER_STYLES = [
+    { key: 'auto', label: 'Auto' },
+    { key: 'cosplay', label: 'Cosplay' },
+    { key: '8bit', label: '8-bit' },
+    { key: '16bit', label: '16-bit' },
+    { key: '32bit', label: '32-bit' },
+];
+
 
 export default function ResultScreen() {
     const router = useRouter();
@@ -30,6 +39,8 @@ export default function ResultScreen() {
     const [prompt, setPrompt] = useState(params.prompt || '');
     const [negativePrompt, setNegativePrompt] = useState('blurry, low quality, distorted, extra limbs');
     const [aspectRatio, setAspectRatio] = useState('9:16');
+    // Render style picker: 'auto' lets Yuki read the style from the chat; any other value is sent as-is.
+    const [renderStyle, setRenderStyle] = useState('auto');
     const [imageType, setImageType] = useState('3D');
     const [numImages, setNumImages] = useState(1);
     const [isGenerating, setIsGenerating] = useState(false);
@@ -263,7 +274,12 @@ export default function ResultScreen() {
     const handleInteraction = async () => {
         if (!prompt.trim() && attachedImages.length === 0) return;
 
-        const currentPrompt = prompt.trim() || (attachedImages.length > 0 ? "Render a cinematic cosplay based on this reference photo." : "");
+        const styleLabel = RENDER_STYLES.find(s => s.key === renderStyle)?.label;
+        const currentPrompt = prompt.trim() || (attachedImages.length > 0
+            ? (renderStyle === 'auto' || renderStyle === 'cosplay'
+                ? "Render a cinematic cosplay based on this reference photo."
+                : `Render me as ${styleLabel} based on this reference photo.`)
+            : "");
         if (!currentPrompt || isTyping) return;
 
         // 🛡️ Filter history: Remove previous errors to prevent history chain-reaction crashes
@@ -343,7 +359,10 @@ export default function ResultScreen() {
                         {
                             role: "user",
                             content: [
-                                { type: "text", text: currentPrompt },
+                                // A chosen chip is stated to Yuki first: the bridge takes the earliest style named,
+                                // so the chip wins over any style word in the typed prompt.
+                                { type: "text", text: renderStyle === 'auto' ? currentPrompt
+                                    : `(render style: ${styleLabel})\n${currentPrompt}` },
                                 ...imageParts
                             ]
                         }
@@ -376,7 +395,8 @@ export default function ResultScreen() {
 
                 // 🚀 Agentic Trigger: Let Yuki decide when to start the render
                 if (yukiAction === 'generate' && currentAttachedImages.length > 0) {
-                    await runGeneration(refinedPrompt, currentAttachedImages, yukiStyle);
+                    await runGeneration(refinedPrompt, currentAttachedImages,
+                        renderStyle === 'auto' ? yukiStyle : renderStyle);
                 }
             } else {
                 const errorText = await chatRes.text();
@@ -508,6 +528,21 @@ export default function ResultScreen() {
                                                 </ScrollView>
                                             </View>
                                         )}
+                                        <ScrollView horizontal showsHorizontalScrollIndicator={false}
+                                            contentContainerStyle={styles.styleChipRow} accessibilityRole="radiogroup">
+                                            {RENDER_STYLES.map(s => (
+                                                <TouchableOpacity
+                                                    key={s.key}
+                                                    style={[styles.styleChip, renderStyle === s.key && styles.styleChipActive]}
+                                                    onPress={() => setRenderStyle(s.key)}
+                                                    accessibilityRole="radio"
+                                                    accessibilityState={{ checked: renderStyle === s.key }}
+                                                    aria-checked={renderStyle === s.key}
+                                                >
+                                                    <Text style={[styles.styleChipText, renderStyle === s.key && styles.styleChipTextActive]}>{s.label}</Text>
+                                                </TouchableOpacity>
+                                            ))}
+                                        </ScrollView>
                                         <TextInput
                                             style={{ color: '#FFF', fontSize: 16, minHeight: 40, maxHeight: 120, textAlignVertical: 'center', outlineStyle: 'none' }}
                                             placeholder="Add instructions or change character..."
@@ -749,6 +784,30 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         backgroundColor: '#15151a',
+    },
+    styleChipRow: {
+        gap: 8,
+        paddingBottom: 10,
+    },
+    styleChip: {
+        paddingHorizontal: 12,
+        paddingVertical: 6,
+        borderRadius: 999,
+        borderWidth: 1,
+        borderColor: 'rgba(255,255,255,0.2)',
+        backgroundColor: 'rgba(255,255,255,0.05)',
+    },
+    styleChipActive: {
+        borderColor: '#FFD700',
+        backgroundColor: 'rgba(255,215,0,0.15)',
+    },
+    styleChipText: {
+        color: 'rgba(255,255,255,0.7)',
+        fontSize: 13,
+        fontWeight: '600',
+    },
+    styleChipTextActive: {
+        color: '#FFD700',
     },
     ratioOptionActive: {
         borderColor: '#FFD700',
