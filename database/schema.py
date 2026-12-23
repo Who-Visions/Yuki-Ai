@@ -4,11 +4,10 @@ Defines the database structure for Anime, Characters, and detailed visual breakd
 Designed for SQLAlchemy (supports SQLite/PostgreSQL).
 """
 
-from sqlalchemy import create_engine, Column, Integer, String, ForeignKey, Table, Text, JSON, Boolean, Float, Enum
+from sqlalchemy import create_engine, Column, Integer, String, ForeignKey, Table, Text, JSON, Boolean, Enum
 from sqlalchemy.orm import relationship, declarative_base
 from sqlalchemy.sql import func
 import enum
-from datetime import datetime
 
 Base = declarative_base()
 

@@ -139,7 +139,7 @@ Be EXTREMELY precise. This identity lock controls image generation fidelity."""
 async def deep_analysis():
     """Run Stage 3 Deep Analysis on Keyosha Pullman"""
     print("=" * 60)
-    print(f"🧠 STAGE 3: Deep Analysis with Gemini 3 Pro")
+    print("🧠 STAGE 3: Deep Analysis with Gemini 3 Pro")
     print(f"   Subject: {SUBJECT_NAME}")
     print("=" * 60)
     
@@ -162,7 +162,7 @@ async def deep_analysis():
         expansion_data = json.load(f)
     
     print(f"✅ Loaded CV data: {cv_data['photos_analyzed']} faces")
-    print(f"✅ Loaded 68-node expansion")
+    print("✅ Loaded 68-node expansion")
     
     # Get best CV face
     best_cv = max(cv_data["faces"], key=lambda x: x["data"]["detection_confidence"])
@@ -216,7 +216,7 @@ async def deep_analysis():
             if start >= 0 and end > start:
                 analysis = json.loads(text[start:end])
             else:
-                print(f"❌ Failed to parse JSON response")
+                print("❌ Failed to parse JSON response")
                 print(f"Raw response:\n{text[:500]}...")
                 return
         
@@ -257,14 +257,14 @@ async def deep_analysis():
         preserve = lock.get("absolute_preserve", [])
         
         print(f"\n{'='*60}")
-        print(f"✅ STAGE 3 COMPLETE: Identity Lock Created")
+        print("✅ STAGE 3 COMPLETE: Identity Lock Created")
         print(f"{'='*60}")
         print(f"   Subject: {subject_info.get('name', SUBJECT_NAME)}")
         print(f"   Ethnicity: {subject_info.get('ethnicity', 'N/A')}")
         print(f"   Skin tone: {subject_info.get('skin_tone', 'N/A')}")
         print(f"   Face shape: {lock.get('geometric_signatures', {}).get('face_shape', 'N/A')}")
         print(f"   Confidence: {analysis.get('confidence_score', 'N/A')}")
-        print(f"\n   TOP PRESERVE FEATURES:")
+        print("\n   TOP PRESERVE FEATURES:")
         for i, feat in enumerate(preserve[:5], 1):
             print(f"   {i}. {feat}")
         print(f"\n💾 Saved: {output_path}")

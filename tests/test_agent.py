@@ -1,7 +1,6 @@
 
 from agent import YukiAgent
 from tools import get_current_time, add_numbers
-import vertexai
 
 PROJECT_ID = "gifted-cooler-479623-r7"
 LOCATION = "us-central1"

@@ -225,11 +225,11 @@ if __name__ == "__main__":
     # Example: Today's session (18 images)
     session = calculate_session_cost(analysis_tokens=5000, num_images=18)
     
-    print(f"Session Cost Breakdown:")
+    print("Session Cost Breakdown:")
     print(f"  Analysis: ${session['analysis_cost']:.6f}")
     print(f"  Generation: ${session['generation_cost']:.6f}")
     print(f"  Total: ${session['total_cost']:.2f}")
     print(f"  Per Image: ${session['cost_per_image']:.2f}")
-    print(f"\nImagen 3 Alternative:")
+    print("\nImagen 3 Alternative:")
     print(f"  Cost: ${session['imagen_alternative']['cost']:.2f}")
     print(f"  Savings: ${session['imagen_alternative']['savings']:.2f} ({session['imagen_alternative']['savings_percentage']:.0f}%)")

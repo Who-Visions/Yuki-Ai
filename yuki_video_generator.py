@@ -24,13 +24,11 @@ import time
 import asyncio
 from dataclasses import dataclass, field
 from typing import List, Dict, Any, Optional, Literal, Union
-from pathlib import Path
 from enum import Enum
 import re
 
 from google import genai
 from google.genai import types
-from PIL import Image as PILImage
 
 
 class VeoModel(Enum):
@@ -688,7 +686,7 @@ async def demo():
         end_time="120s",
         fps=24  # High FPS for detailed movement
     )
-    print(f"   Analysis complete\n")
+    print("   Analysis complete\n")
     
     # Example 3: Extract text from sewing pattern video
     print("3. Extracting text from pattern video...")
@@ -696,7 +694,7 @@ async def demo():
         video_source="local_pattern_video.mp4",
         text_type="measurements"
     )
-    print(f"   Extracted measurements\n")
+    print("   Extracted measurements\n")
     
     print("✅ Demo complete!")
 

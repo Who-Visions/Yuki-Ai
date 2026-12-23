@@ -28,7 +28,7 @@ async def run_paris_single_photo_batch():
         return
 
     async with JikanClient() as jikan:
-        print(f"--- Starting Paris Hilton SINGLE-PHOTO Batch ---")
+        print("--- Starting Paris Hilton SINGLE-PHOTO Batch ---")
         print(f"Source Image: {images[0].name}")
         
         # Track if we have already built the lock for this character run

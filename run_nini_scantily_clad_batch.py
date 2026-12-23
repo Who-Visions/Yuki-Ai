@@ -1,7 +1,6 @@
 import asyncio
 import os
 import aiohttp
-import time
 from pathlib import Path
 from image_gen.v12_5_pipeline import V12_5Pipeline
 from tools.mal_pylib import MalClient
@@ -96,7 +95,7 @@ async def run_batch():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     semaphore = asyncio.Semaphore(CONCURRENCY_LIMIT)
     
-    print(f"--- Starting Nini (Scantily Clad Batch) ---")
+    print("--- Starting Nini (Scantily Clad Batch) ---")
     
     lock_path = OUTPUT_DIR / f"v12_5_struct_{SUBJECT_NAME.lower().replace(' ', '_')}.json"
     

@@ -14,7 +14,6 @@ from google.genai import types
 from google.api_core import retry
 from PIL import Image
 
-from filename_utils import generate_filename
 
 # Configuration
 PROJECT_ID = "gifted-cooler-479623-r7"
@@ -130,7 +129,7 @@ Respond in clear, detailed prose (not JSON). Be specific and descriptive."""
     @retry.Retry(predicate=retry.if_transient_error, initial=2.0, maximum=64.0, timeout=600)
     async def generate_image(self, prompt: str, input_image_path: Path, analysis: dict, save_path: Path):
         """Generate with Gemini 3 Pro Image Preview"""
-        logger.info(f"      🎨 Generating with gemini-3-pro-image-preview...")
+        logger.info("      🎨 Generating with gemini-3-pro-image-preview...")
         
         try:
             input_img = Image.open(input_image_path)
@@ -187,11 +186,11 @@ QUALITY: 4K resolution, highly detailed, photorealistic masterpiece."""
     async def run(self):
         start_time = time.time()
         
-        logger.info(f"\n=== 🎯 YUKI HYBRID: DAVE SCENARIO ===")
+        logger.info("\n=== 🎯 YUKI HYBRID: DAVE SCENARIO ===")
         logger.info(f"   📂 Input: {INPUT_DIR}")
         logger.info(f"   📂 Output: {OUTPUT_DIR}")
-        logger.info(f"   ⚡ Analysis: gemini-2.5-flash")
-        logger.info(f"   🎨 Generation: gemini-3-pro-image-preview")
+        logger.info("   ⚡ Analysis: gemini-2.5-flash")
+        logger.info("   🎨 Generation: gemini-3-pro-image-preview")
         
         # Get Images
         images = list(INPUT_DIR.glob("*.jpg")) + list(INPUT_DIR.glob("*.png"))
@@ -233,7 +232,7 @@ QUALITY: 4K resolution, highly detailed, photorealistic masterpiece."""
                 logger.info(f"   📸 [{global_idx+1}/{total_gens}] {img_path.name} -> {target['char']} @ {convention} ({res_label})")
                 
                 # PHASE 1: Fast Analysis (Flash)
-                logger.info(f"   ⚡ Analyzing DNA features (Flash)...")
+                logger.info("   ⚡ Analyzing DNA features (Flash)...")
                 analysis_start = time.time()
                 analysis = await self.analyze_dna_features(img_path)
                 analysis_time = time.time() - analysis_start
@@ -266,7 +265,7 @@ QUALITY: 4K resolution, highly detailed, photorealistic masterpiece."""
         logger.info(f"   ⏱️  Total Time: {total_time:.2f}s ({total_time/60:.2f} min)")
         logger.info(f"   ⚡ Average per image: {avg_time:.2f}s ({avg_time/60:.2f} min)")
         logger.info(f"\n   💡 Hybrid approach: ~{avg_time/60:.1f}min per image")
-        logger.info(f"   💡 vs Multi-agent: ~3-5min per image")
+        logger.info("   💡 vs Multi-agent: ~3-5min per image")
         logger.info(f"   💡 Speed improvement: ~{(3*60)/avg_time:.1f}x faster!")
 
 

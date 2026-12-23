@@ -5,7 +5,6 @@ Gemini 3 Pro Image Preview with Age, Skin, and Facial Feature Preservation
 
 import asyncio
 import logging
-import random
 from pathlib import Path
 from google import genai
 from google.genai import types
@@ -200,11 +199,11 @@ Apply the character's aesthetic while maintaining content boundaries."""
             raise  # Re-raise to trigger retry
 
     async def run(self):
-        logger.info(f"\n=== 🎯 YUKI REAL GEN: DAVE SCENARIO (GEMINI 3 PRO) ===")
+        logger.info("\n=== 🎯 YUKI REAL GEN: DAVE SCENARIO (GEMINI 3 PRO) ===")
         logger.info(f"   📂 Input: {INPUT_DIR}")
         logger.info(f"   📂 Output: {OUTPUT_DIR}")
-        logger.info(f"   🔬 Model: gemini-3-pro-image-preview")
-        logger.info(f"   ℹ️  Mode: DNA-Authentic Consistency Check")
+        logger.info("   🔬 Model: gemini-3-pro-image-preview")
+        logger.info("   ℹ️  Mode: DNA-Authentic Consistency Check")
         
         # Get Images
         images = list(INPUT_DIR.glob("*.jpg")) + list(INPUT_DIR.glob("*.png"))
@@ -242,7 +241,7 @@ Apply the character's aesthetic while maintaining content boundaries."""
                 res_label = "2k" if i == 0 else "4k"
                 
                 logger.info(f"   📸 [{global_idx+1}/{total_gens}] {img_path.name} -> {target['char']} @ {convention} ({res_label.upper()})")
-                logger.info(f"   🔬 Running DNA-Authentic Analysis...")
+                logger.info("   🔬 Running DNA-Authentic Analysis...")
                 
                 # Run analyzers in parallel
                 age_task = self.age_estimator.estimate_age(img_path)

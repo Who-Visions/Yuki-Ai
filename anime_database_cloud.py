@@ -3,7 +3,6 @@ Anime Database - Cloud-Native Version
 Local-first with automatic GCS backup
 """
 
-import os
 import json
 import datetime
 import hashlib

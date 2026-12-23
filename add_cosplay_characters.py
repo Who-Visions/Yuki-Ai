@@ -4,7 +4,7 @@ With comprehensive costume descriptions and alt suits
 """
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-from database.schema import Base, Character, AppearanceVariant, Series, Genre, Tag, GenderEnum, RoleEnum
+from database.schema import Base, Character, AppearanceVariant, GenderEnum, RoleEnum
 
 DB_PATH = "sqlite:///c:/Yuki_Local/database/yuki_knowledge.db"
 

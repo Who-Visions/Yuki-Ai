@@ -222,7 +222,7 @@ def main():
         console.print(f"[red]Directory not found: {subject_dir}[/red]")
         sys.exit(1)
     
-    console.print(f"\n[bold cyan]Cloud Vision Face Identity Extractor[/bold cyan]")
+    console.print("\n[bold cyan]Cloud Vision Face Identity Extractor[/bold cyan]")
     console.print(f"Subject: [yellow]{subject_dir.name}[/yellow]\n")
     
     # Extract face identity

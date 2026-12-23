@@ -14,16 +14,16 @@ print("🔧 Initializing Vertex AI...")
 vertexai.init(project=PROJECT_ID, location=LOCATION)
 
 # Load the agent
-print(f"📡 Loading Yuki...")
+print("📡 Loading Yuki...")
 agent = reasoning_engines.ReasoningEngine(AGENT_RESOURCE_NAME)
 
 print(f"\n🔍 Agent type: {type(agent)}")
-print(f"📋 Available attributes/methods:")
+print("📋 Available attributes/methods:")
 for attr in dir(agent):
     if not attr.startswith('_'):
         print(f"  • {attr}")
 
-print(f"\n🎯 Agent operations (if registered):")
+print("\n🎯 Agent operations (if registered):")
 try:
     operations = agent.operations()
     print(operations)

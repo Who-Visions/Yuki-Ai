@@ -3,7 +3,6 @@
 Moves files into organized 'Cosplay_Lab' structure.
 """
 import shutil
-import os
 from pathlib import Path
 
 ROOT = Path("c:/Yuki_Local")

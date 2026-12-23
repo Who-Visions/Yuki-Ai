@@ -20,8 +20,8 @@ MODEL = "gemini-3-pro-preview"
 async def extract_v5_primary_subject(input_dir: Path, output_path: Path):
     """V5 Deep Nodes + Primary Subject Detection combined"""
     
-    console.print(f"\n[bold magenta]🎯 JORDAN V5 DEEP NODE EXTRACTION[/bold magenta]")
-    console.print(f"[cyan]   Primary Subject Detection + Full V5 Mocap[/cyan]")
+    console.print("\n[bold magenta]🎯 JORDAN V5 DEEP NODE EXTRACTION[/bold magenta]")
+    console.print("[cyan]   Primary Subject Detection + Full V5 Mocap[/cyan]")
     
     client = genai.Client(vertexai=True, project=PROJECT_ID, location=LOCATION)
     
@@ -167,7 +167,7 @@ Output ONLY raw JSON:
   "secondary_subjects_ignored": ["<brief list of other people found>"]
 }}"""
 
-    console.print(f"[yellow]   Running V5 deep extraction on primary subject...[/yellow]")
+    console.print("[yellow]   Running V5 deep extraction on primary subject...[/yellow]")
     
     with console.status("[cyan]   Mapping 100+ facial nodes...", spinner="dots12"):
         response = await client.aio.models.generate_content(
@@ -203,7 +203,7 @@ Output ONLY raw JSON:
     console.print(f"[green]   💾 Saved: {output_path}[/green]")
     
     if "critical_identity_lock" in profile:
-        console.print(f"\n[cyan]Top Unique Identifiers:[/cyan]")
+        console.print("\n[cyan]Top Unique Identifiers:[/cyan]")
         for ident in profile.get("critical_identity_lock", {}).get("unique_identifiers_ranked", [])[:5]:
             console.print(f"   • {ident}")
     

@@ -15,7 +15,7 @@ import aiohttp
 import logging
 import time
 import base64
-from typing import List, Dict, Optional, Union, Any
+from typing import List, Dict, Optional, Any
 from dataclasses import dataclass
 
 # Configure logging

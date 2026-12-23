@@ -9,8 +9,7 @@ import re
 from google.cloud import storage
 import json
 import io
-from PIL import Image, ImageDraw
-import numpy as np
+from PIL import Image
 import wave
 
 def get_current_time() -> str:

@@ -10,7 +10,7 @@ import asyncio
 import json
 import time
 from dataclasses import dataclass, field
-from typing import Dict, Any, Optional, List, Callable
+from typing import Dict, Any, Optional, List
 from pathlib import Path
 from enum import Enum
 import traceback
@@ -493,7 +493,7 @@ Return JSON:
             print(f"  {status_icon} Step {step.step_number}: {step.step_name}{retry_info}{duration_info}")
         
         if execution.errors_encountered:
-            print(f"\n⚠️  Errors:")
+            print("\n⚠️  Errors:")
             for error in execution.errors_encountered:
                 print(f"  - {error}")
         
@@ -547,7 +547,7 @@ async def demo():
     
     # Get stats
     stats = orchestrator.get_execution_stats()
-    print(f"\n📈 Orchestrator Stats:")
+    print("\n📈 Orchestrator Stats:")
     print(f"   Success Rate: {stats['success_rate']:.1f}%")
     print(f"   Total Cost: ${stats['total_cost']:.2f}")
     print(f"   Avg Duration: {stats['avg_duration_seconds']:.1f}s")

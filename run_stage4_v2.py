@@ -34,7 +34,7 @@ def load_face_identity() -> dict:
     identity_path = SUBJECT_DIR / "face_identity.json"
     
     if not identity_path.exists():
-        console.print(f"[red]No face_identity.json found![/red]")
+        console.print("[red]No face_identity.json found![/red]")
         console.print(f"[yellow]Run first: python extract_face_identity.py \"{SUBJECT_DIR}\"[/yellow]")
         return None
     
@@ -221,7 +221,7 @@ def main():
         location=LOCATION,
         http_options={'timeout': 1800000}
     )
-    console.print(f"[green]✓[/green] Vertex AI ready (Timeout: 30m)")
+    console.print("[green]✓[/green] Vertex AI ready (Timeout: 30m)")
     
     # Get random characters (new ones each run)
     characters = get_random_characters(10)
@@ -241,7 +241,7 @@ def main():
         if result:
             console.print(f"   [green]✅ {result.name}[/green]")
         else:
-            console.print(f"   [red]❌ Failed[/red]")
+            console.print("   [red]❌ Failed[/red]")
         
         time.sleep(5)
     

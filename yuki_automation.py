@@ -8,10 +8,9 @@ import asyncio
 import json
 from pathlib import Path
 from typing import List, Dict
-from gemini_orchestrator import GeminiOrchestrator, SubAgentTask, OrchestratorSession
+from gemini_orchestrator import GeminiOrchestrator
 from anime_database import AnimeDatabase
 from face_math import FaceMathArchitect
-from tools import generate_cosplay_image
 import datetime
 
 class YukiAutomationEngine:
@@ -45,7 +44,7 @@ class YukiAutomationEngine:
         Pattern: Plan → Build → Host → Test (from the video)
         """
         print(f"\n{'='*80}")
-        print(f"🚀 YUKI AUTOMATION ENGINE - FULL PIPELINE")
+        print("🚀 YUKI AUTOMATION ENGINE - FULL PIPELINE")
         print(f"{'='*80}")
         
         pipeline_start = datetime.datetime.now()
@@ -59,7 +58,7 @@ class YukiAutomationEngine:
         # ====================================================================
         # STAGE 1: AUTOMATED SCRAPING & DATA ORGANIZATION
         # ====================================================================
-        print(f"\n[STAGE 1/5] 📥 Automated Character Scraping")
+        print("\n[STAGE 1/5] 📥 Automated Character Scraping")
         stage1_start = datetime.datetime.now()
         
         scrape_session = self.orchestrator.create_orchestration_plan(
@@ -84,7 +83,7 @@ class YukiAutomationEngine:
         # ====================================================================
         # STAGE 2: AUTOMATED TRAINING DATA ORGANIZATION
         # ====================================================================
-        print(f"\n[STAGE 2/5] 📁 Automated Training Organization")
+        print("\n[STAGE 2/5] 📁 Automated Training Organization")
         stage2_start = datetime.datetime.now()
         
         org_session = self.orchestrator.create_orchestration_plan(
@@ -108,7 +107,7 @@ class YukiAutomationEngine:
         # ====================================================================
         # STAGE 3: PARALLEL FACE SCHEMA EXTRACTION
         # ====================================================================
-        print(f"\n[STAGE 3/5] 🧮 Parallel Face Math Extraction")
+        print("\n[STAGE 3/5] 🧮 Parallel Face Math Extraction")
         stage3_start = datetime.datetime.now()
         
         # Get all characters from database
@@ -137,7 +136,7 @@ class YukiAutomationEngine:
         # ====================================================================
         # STAGE 4: BATCH COSPLAY GENERATION (PARALLELIZED)
         # ====================================================================
-        print(f"\n[STAGE 4/5] 🎨 Parallel Cosplay Generation")
+        print("\n[STAGE 4/5] 🎨 Parallel Cosplay Generation")
         stage4_start = datetime.datetime.now()
         
         # Get characters with extracted schemas
@@ -179,7 +178,7 @@ class YukiAutomationEngine:
         # ====================================================================
         # STAGE 5: AUTOMATED QUALITY TESTING
         # ====================================================================
-        print(f"\n[STAGE 5/5] ✅ Automated Quality Testing")
+        print("\n[STAGE 5/5] ✅ Automated Quality Testing")
         stage5_start = datetime.datetime.now()
         
         test_session = self.orchestrator.create_orchestration_plan(
@@ -218,7 +217,7 @@ class YukiAutomationEngine:
             json.dump(log, f, indent=2)
         
         print(f"\n{'='*80}")
-        print(f"✅ PIPELINE COMPLETE")
+        print("✅ PIPELINE COMPLETE")
         print(f"{'='*80}")
         print(f"  Total Duration: {total_duration:.1f}s")
         print(f"  Sub-Agents Spawned: {log['total_sub_agents_spawned']}")
@@ -237,7 +236,7 @@ class YukiAutomationEngine:
         - Characters with schemas but no cosplays → Auto-generate
         - Failed extractions → Retry with different models
         """
-        print(f"\n[♾️ CONTINUOUS AUTOMATION] Starting monitoring loop...")
+        print("\n[♾️ CONTINUOUS AUTOMATION] Starting monitoring loop...")
         print(f"  Checking every {interval_seconds}s")
         
         while True:
@@ -280,7 +279,7 @@ class YukiAutomationEngine:
                 await self.orchestrator.execute_plan_parallel(session)
             
             if not needs_extraction and not needs_generation:
-                print(f"  ✓ Database is up-to-date")
+                print("  ✓ Database is up-to-date")
             
             print(f"  Sleeping for {interval_seconds}s...")
             await asyncio.sleep(interval_seconds)
@@ -323,7 +322,7 @@ async def main():
             source_image_path=image
         )
         
-        print(f"\n📊 AUTOMATION SUMMARY")
+        print("\n📊 AUTOMATION SUMMARY")
         print(json.dumps(log, indent=2))
     
     elif command == "monitor":

@@ -1,5 +1,5 @@
 # Auto-generated NouGen Substrate & MsgNode Native Integration
-import os, sys, json, urllib.request, time
+import json, urllib.request
 
 MSGNODE_URL = "http://127.0.0.1:8766/api/send"
 

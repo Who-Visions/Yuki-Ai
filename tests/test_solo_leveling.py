@@ -117,7 +117,7 @@ CONTENT SAFETY:
             
             logger.info(f"   ✅ SAVED: {save_path}")
             logger.info(f"   📊 File size: {size_mb:.2f} MB")
-            logger.info(f"\n   🎉 SUCCESS! Sung Jin-Woo 4K render complete!")
+            logger.info("\n   🎉 SUCCESS! Sung Jin-Woo 4K render complete!")
             logger.info(f"   📁 Location: {save_path.absolute()}")
         else:
             logger.error("   ❌ No image data in response")

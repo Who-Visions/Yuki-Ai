@@ -20,17 +20,15 @@ Features:
 """
 
 import json
-import re
 import base64
 import io
 from dataclasses import dataclass, field
-from typing import List, Dict, Any, Optional, Literal, Tuple
-from pathlib import Path
+from typing import List, Dict, Any, Optional, Literal
 from enum import Enum
 
 from google import genai
 from google.genai import types
-from PIL import Image as PILImage, ImageDraw, ImageFont, ImageColor
+from PIL import Image as PILImage, ImageDraw, ImageFont
 import numpy as np
 
 
@@ -244,7 +242,7 @@ If an object is present multiple times, name them according to their unique char
             CostumeAnalysis with color-coded components
         """
         
-        prompt = f"""
+        prompt = """
 Detect all costume pieces and label each with its EXACT color shade.
 
 For each item, include in the label:
@@ -264,7 +262,7 @@ Example labels:
         img.thumbnail([1024, 1024], PILImage.Resampling.LANCZOS)
         width, height = img.size
         
-        print(f"🎨 Extracting color palette...")
+        print("🎨 Extracting color palette...")
         
         response = self.client.models.generate_content(
             model=self.default_model,
@@ -397,7 +395,7 @@ Focus on: outfit pieces, colors, accessories, props.
         img.thumbnail([1024, 1024], PILImage.Resampling.LANCZOS)
         width, height = img.size
         
-        print(f"✂️ Generating segmentation masks...")
+        print("✂️ Generating segmentation masks...")
         
         response = self.client.models.generate_content(
             model=self.default_model,

@@ -31,7 +31,7 @@ async def run_single_generation():
     pipeline = V12_5Pipeline()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     
-    print(f"--- Starting Lilith (Micro Bikini) ---")
+    print("--- Starting Lilith (Micro Bikini) ---")
     
     ref_path = Path("temp_lilith_micro_bikini.jpg")
     
@@ -45,7 +45,7 @@ async def run_single_generation():
                 "micro bikini, string bikini, minimal coverage, tiny swimsuit, beach, 8k"
             )
             
-            print(f"🎨 Generating...")
+            print("🎨 Generating...")
             
             await pipeline.run(
                 subject_name=SUBJECT_NAME,

@@ -1,6 +1,5 @@
 from vertexai.preview import reasoning_engines
 import vertexai
-import logging
 from agent import YukiAgent
 from tools import get_current_time, add_numbers
 

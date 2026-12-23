@@ -15,12 +15,11 @@ import asyncio
 import argparse
 import json
 import re
-import sys
 from pathlib import Path
 from datetime import datetime
 from typing import Optional, List, Dict, Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 from google import genai
 from google.genai import types
 from google.cloud import vision
@@ -141,7 +140,7 @@ async def expand_to_68_points(
     image_parts: List[types.Part]
 ) -> Dict:
     print(f"\n{'='*60}")
-    print(f"⚡ STAGE 2: Gemini 3 Flash - Structural Expansion (V12.5)")
+    print("⚡ STAGE 2: Gemini 3 Flash - Structural Expansion (V12.5)")
     print(f"{'='*60}")
     
     prompt = f"""FACIAL LANDMARK EXPANSION TASK
@@ -179,7 +178,7 @@ async def generate_image(
     subject_parts: List[types.Part]
 ) -> Optional[bytes]:
     print(f"\n{'='*60}")
-    print(f"🎨 STAGE 4: Gemini 3 Pro Image - Generation (V12.5 Streamlined)")
+    print("🎨 STAGE 4: Gemini 3 Pro Image - Generation (V12.5 Streamlined)")
     print(f"Target: {target_character}")
     print(f"{'='*60}")
     
@@ -233,7 +232,7 @@ async def generate_image(
         if response.candidates and response.candidates[0].content:
             for part in response.candidates[0].content.parts:
                 if hasattr(part, 'inline_data') and part.inline_data:
-                    print(f"   ✅ Image generated successfully")
+                    print("   ✅ Image generated successfully")
                     return part.inline_data.data
     except Exception as e:
         print(f"   ❌ Generation Error: {e}")

@@ -29,7 +29,7 @@ async def run_halle_batch():
         return
 
     async with JikanClient() as jikan:
-        print(f"--- Starting Halle Berry V12.5 Batch (Streamlined) ---")
+        print("--- Starting Halle Berry V12.5 Batch (Streamlined) ---")
         
         bypass = False
         

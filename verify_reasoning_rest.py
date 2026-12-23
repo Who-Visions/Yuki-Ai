@@ -7,7 +7,7 @@ PROJECT_ID = "gifted-cooler-479623-r7"
 ENDPOINT = "https://us-central1-aiplatform.googleapis.com/v1/projects/gifted-cooler-479623-r7/locations/us-central1/reasoningEngines/7435157111765467136:query"
 
 def test_rest_call():
-    print(f"🚀 Calling Reasoning Engine REST Endpoint...")
+    print("🚀 Calling Reasoning Engine REST Endpoint...")
     
     # Get credentials
     credentials, _ = google.auth.default(scopes=['https://www.googleapis.com/auth/cloud-platform'])
@@ -30,7 +30,7 @@ def test_rest_call():
         
         if response.status_code == 200:
             result = response.json()
-            print(f"✅ SUCCESS!")
+            print("✅ SUCCESS!")
             print(f"💬 Response: {result.get('output', result)}")
         else:
             print(f"❌ ERROR: Status {response.status_code}")

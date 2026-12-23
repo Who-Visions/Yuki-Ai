@@ -4,7 +4,7 @@ Prints out the contents of the database to verify population.
 """
 
 from sqlalchemy.orm import sessionmaker
-from schema import init_db, Series, Character, AppearanceVariant
+from schema import init_db, Series
 
 def verify():
     engine = init_db()

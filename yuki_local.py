@@ -1,16 +1,13 @@
-import vertexai
 from google import genai
 from google.genai import types
 import os
 import mimetypes
 import re
-from datetime import datetime, timezone
 
 from yuki_tools import (
     get_current_time,
     add_numbers,
     generate_cosplay_image,
-    generate_cosplay_video,
     generate_cosplay_video,
     research_topic,
     list_files,

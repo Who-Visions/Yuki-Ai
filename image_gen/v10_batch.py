@@ -25,7 +25,7 @@ async def batch_generate():
             print(f"Error: {result.stderr[:500]}")
         
         if i < 9:
-            print(f"Waiting 45s before next...")
+            print("Waiting 45s before next...")
             await asyncio.sleep(45)
     
     print("\n" + "="*50)

@@ -1,7 +1,6 @@
 import asyncio
 import os
 import aiohttp
-import time
 from pathlib import Path
 from image_gen.v12_5_pipeline import V12_5Pipeline
 from tools.mal_pylib import MalClient

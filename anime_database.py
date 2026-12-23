@@ -1,12 +1,9 @@
-import os
 import json
 import datetime
 import hashlib
 from pathlib import Path
 from typing import Dict, List, Optional
 from dataclasses import dataclass, asdict
-from google import genai
-from google.genai import types
 
 # ============================================================================
 # DATABASE SCHEMA (Smart, Structured, Relational-Style)

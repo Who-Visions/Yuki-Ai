@@ -70,7 +70,7 @@ def backfill():
                         print(f"Imported: {web_path}")
 
         conn.commit()
-        print(f"--- Sync Complete ---")
+        print("--- Sync Complete ---")
         print(f"Imported {count} new images for Dave.")
         conn.close()
 
