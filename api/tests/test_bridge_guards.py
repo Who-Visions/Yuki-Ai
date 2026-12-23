@@ -60,3 +60,8 @@ def test_unknown_style_refused():
     r = client.post("/generate", headers=H, data={"prompt": "x", "style": "64bit"},
                     files={"file": ("a.jpg", b"x", "image/jpeg")})
     assert r.status_code == 400
+
+
+def test_first_named_style_wins_and_cosplay_overrides_model():
+    assert b.detect_style("16-bit, not 8-bit") == "16bit"
+    assert b._structured('{"action":"generate","style":"8bit"}', True, "make this cosplay")["style"] == "cosplay"

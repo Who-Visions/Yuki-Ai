@@ -159,15 +159,22 @@ STYLES = {
               "keep their recognizable likeness. Scene: {prompt}"),
 }
 _STYLE_RX = [("8bit", r"\b8[\s-]?bit\b|\bnes\b"), ("16bit", r"\b16[\s-]?bit\b|\bsnes\b|\bgenesis\b"),
-             ("32bit", r"\b32[\s-]?bit\b|\bps1\b|\bpsx\b|\bplaystation 1\b")]
+             ("32bit", r"\b32[\s-]?bit\b|\bps1\b|\bpsx\b|\bplaystation 1\b"),
+             ("cosplay", r"\bcosplay\b|\bphoto-?real")]
+
+
+def named_style(text):
+    """The style the text names first, or None when it names none."""
+    hits = [(m.start(), name) for name, rx in _STYLE_RX for m in [re.search(rx, text or "", re.I)] if m]
+    return min(hits)[1] if hits else None
 
 
 def detect_style(*texts):
-    """First explicit bit style named in the texts, else cosplay."""
+    """First style named in the texts, else cosplay."""
     for t in texts:
-        for name, rx in _STYLE_RX:
-            if t and re.search(rx, t, re.I):
-                return name
+        found = named_style(t)
+        if found:
+            return found
     return "cosplay"
 
 
@@ -194,8 +201,8 @@ def _structured(text, has_image, user_text):
     if obj.get("action") not in ("generate", "chat", "ask_for_photo"):
         obj["action"] = "chat"
     # The user's own words win over the model's guess; an unknown value falls back to cosplay.
-    asked = detect_style(user_text)
-    if asked != "cosplay":
+    asked = named_style(user_text)
+    if asked:
         obj["style"] = asked
     elif obj.get("style") not in STYLES:
         obj["style"] = "cosplay"
