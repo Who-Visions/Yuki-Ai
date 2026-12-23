@@ -359,7 +359,9 @@ export default function ResultScreen() {
                         {
                             role: "user",
                             content: [
-                                { type: "text", text: currentPrompt },
+                                // A chosen chip is stated to Yuki too, so she renders and writes the prompt for that style.
+                                { type: "text", text: renderStyle === 'auto' ? currentPrompt
+                                    : `${currentPrompt}\n(render style: ${styleLabel})` },
                                 ...imageParts
                             ]
                         }
