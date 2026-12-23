@@ -16,7 +16,7 @@ import {
     Monitor, Ghost, X, User
 } from 'lucide-react-native';
 
-const API_URL = process.env.EXPO_PUBLIC_API_URL || "http://127.0.0.1:8080";
+const API_URL = process.env.EXPO_PUBLIC_API_URL || "http://127.0.0.1:8093";  // Yuki bridge; 8080 is NouGenFlix
 
 
 export default function ResultScreen() {

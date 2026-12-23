@@ -65,3 +65,10 @@ def test_unknown_style_refused():
 def test_first_named_style_wins_and_cosplay_overrides_model():
     assert b.detect_style("16-bit, not 8-bit") == "16bit"
     assert b._structured('{"action":"generate","style":"8bit"}', True, "make this cosplay")["style"] == "cosplay"
+
+
+def test_health_reports_discovered_nougen_and_renders_mount():
+    j = client.get("/health", headers=H).json()
+    assert "nougen" in j and "vertex_image" in j
+    assert b.RENDER_URL.endswith("/renders")
+    assert any(getattr(r, "path", "") == "/renders" for r in b.app.routes)
