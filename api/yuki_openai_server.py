@@ -1,9 +1,7 @@
 
 print("DEBUG: Pre-imports", flush=True)
-import os
 import uvicorn
-from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import time
 import uuid
@@ -11,7 +9,6 @@ from typing import List, Optional, Dict, Any, Union
 from pydantic import BaseModel, Field
 from google import genai
 from google.genai import types
-import datetime
 
 # Import Yuki's Tools and Prompt
 print("DEBUG: Importing tools...", flush=True)

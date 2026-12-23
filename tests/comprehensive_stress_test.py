@@ -16,20 +16,16 @@ Total Potential Operations: 250 * 50 * 3 * 2 = 75,000 generations.
 """
 
 import asyncio
-import os
 import random
-import json
-import time
 import logging
 from pathlib import Path
-from typing import List, Dict, Any
+from typing import List
 from dataclasses import dataclass
 
 # Import Yuki Modules
-from jikan_client import JikanClient, AnimeType
+from jikan_client import JikanClient
 from yuki_gemini_client import YukiGeminiImageClient
 from yuki_video_generator import YukiVideoGenerator
-from yuki_spatial_analyzer import YukiSpatialAnalyzer
 from filename_utils import generate_filename
 
 # Configuration
@@ -194,7 +190,7 @@ class ComprehensiveTester:
         anime_list = await self.get_top_anime(limit=250)
         user_images = await self.get_user_images()
         
-        print(f"🚀 STARTING COMPREHENSIVE STRESS TEST")
+        print("🚀 STARTING COMPREHENSIVE STRESS TEST")
         print(f"   Anime: {len(anime_list)}")
         print(f"   Images: {len(user_images)}")
         print(f"   Models: {len(MODELS)}")

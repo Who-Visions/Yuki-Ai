@@ -6,11 +6,8 @@ Enforces a strict $20 budget cap.
 
 import asyncio
 import logging
-import random
-import time
 import sys
 from pathlib import Path
-from typing import List, Dict, Any
 
 # Force UTF-8 for Windows Console
 sys.stdout.reconfigure(encoding='utf-8')
@@ -58,7 +55,6 @@ class CostTracker:
         self.current_cost += price
         return True
 
-import os
 from google import genai
 
 class YukiSelfCorrector:
@@ -192,7 +188,7 @@ class YukiLiveSim:
 
         except Exception as e:
             # 2. Fallback to Local Mirror (Self-Corrected Action)
-            print(f"   🔄 [Fallback] Mirroring to local bucket simulation...")
+            print("   🔄 [Fallback] Mirroring to local bucket simulation...")
             mirror_path = Path(r"C:\Yuki_Local\gcp_mirror") / bucket_name / destination_blob
             mirror_path.parent.mkdir(parents=True, exist_ok=True)
             with open(local_path, "rb") as src, open(mirror_path, "wb") as dst:
@@ -203,7 +199,7 @@ class YukiLiveSim:
     async def run_simulation(self):
         logger.info("\n=== STARTING LIVE SIMULATION ===")
         logger.info(f"💰 Budget Cap: ${MAX_COST_USD:.2f}")
-        logger.info(f"☁️  Active Bucket: gs://yuki-cosplay-generations")
+        logger.info("☁️  Active Bucket: gs://yuki-cosplay-generations")
         
         # Get user images
         user_images = list(INPUT_DIR.glob("*.jpg")) + list(INPUT_DIR.glob("*.png"))

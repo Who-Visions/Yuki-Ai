@@ -64,7 +64,7 @@ def main():
 def handle_database_commands(db: AnimeDatabase, args):
     """Handle database commands"""
     if args.stats:
-        print(f"\n📊 DATABASE STATISTICS")
+        print("\n📊 DATABASE STATISTICS")
         print(f"  Total Anime: {len(db.anime)}")
         print(f"  Total Characters: {len(db.characters)}")
         
@@ -74,7 +74,7 @@ def handle_database_commands(db: AnimeDatabase, args):
         total_gens = sum(len(c.cosplay_generations) for c in db.characters.values())
         print(f"  Total Cosplay Generations: {total_gens}")
         
-        print(f"\n🏆 TOP ANIME")
+        print("\n🏆 TOP ANIME")
         for i, anime in enumerate(db.get_top_anime(10), 1):
             print(f"  {i}. {anime.title_english}")
     

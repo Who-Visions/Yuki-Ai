@@ -13,12 +13,11 @@ import asyncio
 import random
 import time
 import json
-from dataclasses import dataclass, field
-from typing import List, Dict, Any
-from pathlib import Path
+from dataclasses import dataclass
+from typing import List
 
 # Import Yuki components
-from yuki_orchestrator import YukiOrchestrator, WorkflowStatus, WorkflowExecution
+from yuki_orchestrator import YukiOrchestrator
 
 @dataclass
 class TestResult:
@@ -112,7 +111,7 @@ class StressTestRunner:
 
     async def run_stress_test(self, num_workflows: int = 10, concurrency: int = 5, chaos_rate: float = 0.1):
         """Run multiple workflows with concurrency"""
-        print(f"\n🌪️ STARTING STRESS TEST")
+        print("\n🌪️ STARTING STRESS TEST")
         print(f"   Workflows: {num_workflows}")
         print(f"   Concurrency: {concurrency}")
         print(f"   Chaos Rate: {chaos_rate*100}%")
@@ -133,7 +132,7 @@ class StressTestRunner:
 
     def _print_report(self, total_time: float):
         print(f"\n{'='*60}")
-        print(f"📊 STRESS TEST REPORT")
+        print("📊 STRESS TEST REPORT")
         print(f"{'='*60}")
         
         total = len(self.results)

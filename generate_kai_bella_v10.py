@@ -6,7 +6,6 @@ Using longer delays to avoid 429 rate limits
 
 import asyncio
 from pathlib import Path
-from datetime import datetime
 from google import genai
 from google.genai import types
 import json
@@ -137,7 +136,7 @@ Generate Kai Taylor in Bella Swan's costume."""
                         break
             
             if not saved:
-                print(f"   ⚠️ No image")
+                print("   ⚠️ No image")
                 results.append({"ref": ref_path.name, "ok": False})
                 
         except Exception as e:
@@ -146,7 +145,7 @@ Generate Kai Taylor in Bella Swan's costume."""
         
         # 30 second delay
         if i < len(references):
-            print(f"   ⏳ Waiting 30s...")
+            print("   ⏳ Waiting 30s...")
             await asyncio.sleep(30)
     
     print("\n" + "=" * 70)

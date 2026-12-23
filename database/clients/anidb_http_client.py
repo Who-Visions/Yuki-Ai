@@ -18,7 +18,6 @@ import time
 import gzip
 import xml.etree.ElementTree as ET
 from typing import Dict, Optional, Any
-from dataclasses import dataclass
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)

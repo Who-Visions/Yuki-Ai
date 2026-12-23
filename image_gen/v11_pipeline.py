@@ -14,7 +14,6 @@ import asyncio
 import argparse
 import json
 import re
-import sys
 from pathlib import Path
 from datetime import datetime
 from typing import Optional, List, Dict, Any
@@ -304,7 +303,7 @@ async def expand_to_68_points(
 ) -> Dict:
     """Stage 2: Expand Cloud Vision 34 points to 68-point schema using Gemini Flash"""
     print(f"\n{'='*60}")
-    print(f"⚡ STAGE 2: Gemini 3 Flash - 68-Point Expansion")
+    print("⚡ STAGE 2: Gemini 3 Flash - 68-Point Expansion")
     print(f"{'='*60}")
     
     prompt = EXPANSION_PROMPT.format(cv_data=json.dumps(cv_data, indent=2))
@@ -416,7 +415,7 @@ async def deep_analysis_pro(
 ) -> Dict:
     """Stage 3: Deep analysis with Gemini 3 Pro"""
     print(f"\n{'='*60}")
-    print(f"🧠 STAGE 3: Gemini 3 Pro - Deep Analysis")
+    print("🧠 STAGE 3: Gemini 3 Pro - Deep Analysis")
     print(f"{'='*60}")
     
     prompt = ANALYSIS_PROMPT.format(
@@ -461,7 +460,7 @@ async def generate_image(
 ) -> Optional[bytes]:
     """Stage 4: Image generation with Gemini 3 Pro Image"""
     print(f"\n{'='*60}")
-    print(f"🎨 STAGE 4: Gemini 3 Pro Image - Generation")
+    print("🎨 STAGE 4: Gemini 3 Pro Image - Generation")
     print(f"{'='*60}")
     
     # Extract from identity lock
@@ -531,12 +530,12 @@ async def generate_image(
         if response.candidates and response.candidates[0].content:
             for part in response.candidates[0].content.parts:
                 if hasattr(part, 'inline_data') and part.inline_data:
-                    print(f"   ✅ Image generated successfully")
+                    print("   ✅ Image generated successfully")
                     return part.inline_data.data
     except Exception as e:
         print(f"   ❌ Generation Error: {e}")
     
-    print(f"   ❌ Generation failed")
+    print("   ❌ Generation failed")
     return None
 
 
@@ -606,7 +605,7 @@ class V11Pipeline:
         if not identity_lock:
             # ===== STAGE 1: Cloud Vision (34 landmarks) =====
             print(f"\n{'='*60}")
-            print(f"👁️ STAGE 1: Cloud Vision API")  
+            print("👁️ STAGE 1: Cloud Vision API")  
             print(f"{'='*60}")
             cv_data = self.cv_analyzer.detect_face(subject_images[0])
             
@@ -640,11 +639,11 @@ class V11Pipeline:
             out_path = output_dir / f"v11_{safe_name}_as_{ref_name}_{timestamp}.png"
             with open(out_path, "wb") as f:
                 f.write(image_data)
-            print(f"\n✅ V11 PIPELINE COMPLETE")
+            print("\n✅ V11 PIPELINE COMPLETE")
             print(f"📁 Output: {out_path}")
             return out_path
         
-        print(f"\n❌ Pipeline failed at generation stage")
+        print("\n❌ Pipeline failed at generation stage")
         return None
 
 # =============================================================================

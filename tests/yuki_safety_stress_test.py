@@ -9,7 +9,6 @@ import time
 from pathlib import Path
 from google import genai
 from google.genai import types
-from google.api_core import retry
 from PIL import Image
 
 # Configuration

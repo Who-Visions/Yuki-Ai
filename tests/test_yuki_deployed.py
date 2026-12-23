@@ -21,14 +21,14 @@ agent = reasoning_engines.ReasoningEngine(AGENT_RESOURCE_NAME)
 print("\n💬 Testing query: 'What time is it?'")
 try:
     response = agent.query(user_instruction="What time is it?")
-    print(f"\n✅ Response:")
+    print("\n✅ Response:")
     print(response)
 except Exception as e:
     print(f"\n❌ Error: {e}")
-    print(f"\nTrying with 'input' parameter instead...")
+    print("\nTrying with 'input' parameter instead...")
     try:
         response = agent.query(input="What time is it?")
-        print(f"\n✅ Response:")
+        print("\n✅ Response:")
         print(response)
     except Exception as e2:
         print(f"❌ Also failed: {e2}")

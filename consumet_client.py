@@ -12,7 +12,7 @@ Features:
 import asyncio
 import aiohttp
 import logging
-from typing import Dict, Any, Optional, List
+from typing import Dict, Any, Optional
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)

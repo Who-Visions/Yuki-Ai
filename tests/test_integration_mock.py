@@ -4,10 +4,6 @@ Tests full workflow without expensive API calls
 """
 
 import json
-from pathlib import Path
-from typing import Dict, Optional
-import datetime
-import hashlib
 
 class MockGeminiClient:
     """Mock Gemini client - no API calls"""
@@ -113,7 +109,7 @@ class YukiIntegrationTest:
         output_path = "c:/Yuki_Local/test_output.png"
         response.save(output_path)
         
-        print(f"  ✅ Generated image (mocked)")
+        print("  ✅ Generated image (mocked)")
         print("")
     
     def test_quality_analysis(self):

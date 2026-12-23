@@ -9,11 +9,9 @@ Yuki Cosplay API - Unified Server
 import os
 import uvicorn
 import asyncio
-from fastapi import FastAPI, HTTPException, UploadFile, File, BackgroundTasks, Request, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, HTTPException, UploadFile, File, BackgroundTasks, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from starlette.middleware.base import BaseHTTPMiddleware
 # from yuki_rate_limiter import limiter
-from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from typing import List, Optional, Dict, Any, Union
 import time
@@ -22,7 +20,6 @@ print("FOX FIRE: Yuki API Starting...", flush=True)
 import uuid
 import datetime
 import hashlib
-import json
 from google.cloud import storage, bigquery
 from google import genai
 from google.genai import types
@@ -653,7 +650,7 @@ async def reasoning_agent(request: ChatCompletionRequest):
             "Content-Type": "application/json"
         }
         
-        print(f"📡 Sending query to Reasoning Engine...")
+        print("📡 Sending query to Reasoning Engine...")
         
         # Call Reasoning Engine REST endpoint
         response = requests.post(

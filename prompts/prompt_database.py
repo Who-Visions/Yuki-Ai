@@ -7,7 +7,6 @@ from google.cloud import bigquery
 from google.cloud.bigquery import SchemaField
 import datetime
 from typing import List, Dict, Optional
-import json
 
 PROJECT_ID = "gifted-cooler-479623-r7"
 DATASET_ID = "yuki_prompts"

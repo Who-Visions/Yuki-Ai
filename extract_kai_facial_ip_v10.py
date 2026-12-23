@@ -229,7 +229,7 @@ Start directly with {{ and end with }}"""
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(profile_final, f, indent=2, ensure_ascii=False)
     
-    print(f"\n✅ KAI TAYLOR V10 FACIAL IP SAVED!")
+    print("\n✅ KAI TAYLOR V10 FACIAL IP SAVED!")
     print(f"📁 {output_path}")
     print(f"📊 {len(json.dumps(profile_final))} chars")
     
@@ -246,7 +246,7 @@ Start directly with {{ and end with }}"""
     if "distinctive_features" in profile_final:
         print(f"   Unique Features: {len(profile_final['distinctive_features'])}")
     if "bella_compatibility" in profile_final:
-        print(f"\n🌙 BELLA COMPATIBILITY:")
+        print("\n🌙 BELLA COMPATIBILITY:")
         compat = profile_final["bella_compatibility"]
         if isinstance(compat, dict):
             for k, v in compat.items():
@@ -254,7 +254,7 @@ Start directly with {{ and end with }}"""
         else:
             print(f"   {compat}")
     if "critical_lock" in profile_final:
-        print(f"\n🔒 CRITICAL IDENTITY LOCK:")
+        print("\n🔒 CRITICAL IDENTITY LOCK:")
         for item in profile_final.get("critical_lock", []):
             print(f"   • {item}")
     

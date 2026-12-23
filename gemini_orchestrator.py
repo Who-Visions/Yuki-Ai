@@ -4,7 +4,6 @@ Gemini 3 Pro-powered agent orchestration for anime character processing
 Inspired by Claude's sub-agent delegation pattern
 """
 
-import os
 import json
 import asyncio
 from typing import List, Dict, Optional
@@ -221,7 +220,7 @@ class GeminiOrchestrator:
         """
         Use Gemini 3 to synthesize sub-agent results into a final response
         """
-        print(f"\n[🧠 ORCHESTRATOR] Synthesizing results...")
+        print("\n[🧠 ORCHESTRATOR] Synthesizing results...")
         
         synthesis_prompt = f"""
         You are an orchestration agent using Gemini 3 Pro Preview.

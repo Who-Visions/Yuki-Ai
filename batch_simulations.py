@@ -118,11 +118,11 @@ def run_batch():
                 
                 if "Successfully uploaded" in upload_result:
                     # 2. Delete Local File (Simulate loss)
-                    print(f"    🗑️ Deleting local file to test restore...")
+                    print("    🗑️ Deleting local file to test restore...")
                     os.remove(generated_file)
                     
                     if not os.path.exists(generated_file):
-                        print(f"    ✓ Local file deleted.")
+                        print("    ✓ Local file deleted.")
                     
                     # 3. Download from Cloud
                     restore_path = generated_file.replace("generated_images", "restored_images")

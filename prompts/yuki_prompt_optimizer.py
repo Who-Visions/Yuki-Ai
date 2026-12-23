@@ -16,8 +16,6 @@ from dataclasses import dataclass, field
 from typing import List, Dict, Any, Optional, Literal
 from enum import Enum
 from google import genai
-from google.genai import types
-from PIL import Image as PILImage
 
 
 class PromptType(Enum):

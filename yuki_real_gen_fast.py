@@ -12,7 +12,6 @@ from google.genai import types
 from google.api_core import retry
 from PIL import Image
 
-from filename_utils import generate_filename
 
 # Configuration
 PROJECT_ID = "gifted-cooler-479623-r7"
@@ -90,7 +89,7 @@ CRITICAL: Maintain ALL natural features, proportions, skin tone, age appearance,
     @retry.Retry(predicate=retry.if_transient_error, initial=2.0, maximum=32.0, timeout=300)
     async def generate_image(self, prompt: str, input_image_path: Path, analysis: dict, save_path: Path):
         """Generate with Gemini 2.5 Flash (text-only, no image gen yet in Flash)"""
-        logger.info(f"      🎨 Generating with gemini-2.5-flash...")
+        logger.info("      🎨 Generating with gemini-2.5-flash...")
         
         try:
             input_img = Image.open(input_image_path)
@@ -112,7 +111,7 @@ QUALITY: 4K resolution, highly detailed, photorealistic masterpiece."""
             
             # NOTE: Gemini 2.5 Flash doesn't support image OUTPUT yet
             # We'll use it for analysis only and note this limitation
-            logger.warning(f"      ⚠️ Gemini 2.5 Flash doesn't support image generation yet")
+            logger.warning("      ⚠️ Gemini 2.5 Flash doesn't support image generation yet")
             logger.info(f"      📝 Prompt prepared: {save_path.name}")
             
             # Save prompt for reference
@@ -129,11 +128,11 @@ QUALITY: 4K resolution, highly detailed, photorealistic masterpiece."""
     async def run(self):
         start_time = time.time()
         
-        logger.info(f"\n=== 🎯 YUKI FAST TEST: DAVE SCENARIO ===")
+        logger.info("\n=== 🎯 YUKI FAST TEST: DAVE SCENARIO ===")
         logger.info(f"   📂 Input: {INPUT_DIR}")
         logger.info(f"   📂 Output: {OUTPUT_DIR}")
-        logger.info(f"   🔬 Model: gemini-2.5-flash (Analysis Only)")
-        logger.info(f"   ⚡ Mode: Speed Test")
+        logger.info("   🔬 Model: gemini-2.5-flash (Analysis Only)")
+        logger.info("   ⚡ Mode: Speed Test")
         
         # Get Images
         images = list(INPUT_DIR.glob("*.jpg")) + list(INPUT_DIR.glob("*.png"))
@@ -172,7 +171,7 @@ QUALITY: 4K resolution, highly detailed, photorealistic masterpiece."""
                 res_label = "2k" if i == 0 else "4k"
                 
                 logger.info(f"   📸 [{global_idx+1}/{total_gens}] {img_path.name} -> {target['char']} @ {convention} ({res_label})")
-                logger.info(f"   🔬 Analyzing (Single Call)...")
+                logger.info("   🔬 Analyzing (Single Call)...")
                 
                 # Single comprehensive analysis
                 analysis = await self.analyze_all_features(img_path)
@@ -196,9 +195,9 @@ QUALITY: 4K resolution, highly detailed, photorealistic masterpiece."""
         logger.info(f"   📊 Total Iterations: {total_gens}")
         logger.info(f"   ⏱️  Total Time: {total_time:.2f}s ({total_time/60:.2f} min)")
         logger.info(f"   ⚡ Average per iteration: {avg_time:.2f}s")
-        logger.info(f"\n   💡 NOTE: Gemini 2.5 Flash doesn't support image generation yet.")
-        logger.info(f"   💡 This test measures ANALYSIS speed only.")
-        logger.info(f"   💡 For actual image generation, use Gemini 3 Pro Image Preview or Imagen.")
+        logger.info("\n   💡 NOTE: Gemini 2.5 Flash doesn't support image generation yet.")
+        logger.info("   💡 This test measures ANALYSIS speed only.")
+        logger.info("   💡 For actual image generation, use Gemini 3 Pro Image Preview or Imagen.")
 
 
 if __name__ == "__main__":

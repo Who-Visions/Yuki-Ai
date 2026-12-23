@@ -21,7 +21,7 @@ def search_sqlite(query, db_path='C:/Yuki_Local/database/yuki_knowledge.db'):
     return results
 
 def search_bigquery(query):
-    print(f"--- Searching BigQuery Knowledge Base ---")
+    print("--- Searching BigQuery Knowledge Base ---")
     results = []
     try:
         client = bigquery.Client()

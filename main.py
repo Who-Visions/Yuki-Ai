@@ -28,7 +28,7 @@ def get_remote_agent(client):
 
 def test_query(agent, query_text):
     """Tests the synchronous query method."""
-    print(f"\n--- Testing Synchronous Query ---")
+    print("\n--- Testing Synchronous Query ---")
     print(f"Query: {query_text}")
     try:
         response = agent.query(input=query_text)
@@ -40,7 +40,7 @@ def test_query(agent, query_text):
 
 async def test_streaming_query(agent, query_text):
     """Tests the asynchronous streaming query method."""
-    print(f"\n--- Testing Asynchronous Streaming Query ---")
+    print("\n--- Testing Asynchronous Streaming Query ---")
     print(f"Query: {query_text}")
     print("\n▶️ Agent Stream:")
     try:

@@ -34,7 +34,7 @@ async def run_single_generation():
     pipeline = V12_5Pipeline()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     
-    print(f"--- Starting Nini (Topless Artistic Nude) ---")
+    print("--- Starting Nini (Topless Artistic Nude) ---")
     
     ref_path = Path("temp_nini_topless.jpg")
     

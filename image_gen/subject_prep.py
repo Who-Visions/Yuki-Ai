@@ -8,7 +8,6 @@ Prepares subject photos for V11 pipeline:
 4. Validate photos for face detection readiness
 """
 
-import os
 import json
 from pathlib import Path
 from datetime import datetime
@@ -253,14 +252,14 @@ class SubjectPrep:
         jpg_files = list(self.subject_dir.glob("*.jpg")) + list(self.subject_dir.glob("*.JPG")) + list(self.subject_dir.glob("*.jpeg"))
         png_files = list(self.subject_dir.glob("*.png")) + list(self.subject_dir.glob("*.PNG"))
         
-        print(f"\n📸 Found images:")
+        print("\n📸 Found images:")
         print(f"   HEIC: {len(heic_files)}")
         print(f"   JPG:  {len(jpg_files)}")
         print(f"   PNG:  {len(png_files)}")
         
         # Convert HEIC files
         if convert_heic and heic_files:
-            print(f"\n🔄 Converting HEIC to JPG...")
+            print("\n🔄 Converting HEIC to JPG...")
             for heic in heic_files:
                 converted = convert_heic_to_jpg(heic)
                 if converted:

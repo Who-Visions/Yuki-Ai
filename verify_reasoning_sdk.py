@@ -12,7 +12,7 @@ def test_sdk_call():
     try:
         remote_agent = reasoning_engines.ReasoningEngine(REASONING_ENGINE_ID)
         response = remote_agent.query(input="Hello Yuki, what is your current reasoning status?")
-        print(f"✅ SUCCESS!")
+        print("✅ SUCCESS!")
         print(f"💬 Response: {response}")
     except Exception as e:
         print(f"❌ FAILED: {e}")

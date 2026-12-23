@@ -3,7 +3,6 @@ Anime Database - Refactored & Enhanced
 Complete error handling, validation, and proper serialization
 """
 
-import os
 import json
 import datetime
 import hashlib

@@ -136,7 +136,7 @@ Fill in ALL fields with precise observations from the 14 photos. Be thorough and
     try:
         profile = json.loads(text)
     except json.JSONDecodeError as e:
-        print(f"   ⚠️ Parse issue, attempting fix...")
+        print("   ⚠️ Parse issue, attempting fix...")
         # Try to find JSON in text
         start = text.find('{')
         end = text.rfind('}') + 1
@@ -158,7 +158,7 @@ Fill in ALL fields with precise observations from the 14 photos. Be thorough and
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(profile, f, indent=2, ensure_ascii=False)
     
-    print(f"\n✅ DAVE FACIAL IP SAVED!")
+    print("\n✅ DAVE FACIAL IP SAVED!")
     print(f"📁 {output_path}")
     print(f"📊 {len(json.dumps(profile))} chars")
     

@@ -8,12 +8,11 @@ Cloud-first, local-cache pattern
 
 from google.cloud import bigquery, storage
 from google.cloud.sql.connector import Connector
-import sqlalchemy
 from sqlalchemy import create_engine, Column, Integer, String, Text, DateTime, Float, Boolean, ForeignKey, JSON
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker, relationship
 import datetime
-from typing import List, Dict, Optional, Any
+from typing import List, Dict, Optional
 import json
 import os
 

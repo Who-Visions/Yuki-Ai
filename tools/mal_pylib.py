@@ -1,7 +1,5 @@
 import aiohttp
 import asyncio
-import os
-import secrets
 
 class MalClient:
     def __init__(self, client_id="7415359fb0ede6384820441249f5a109"):

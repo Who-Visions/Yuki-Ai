@@ -3,10 +3,8 @@ import json
 import requests
 import time
 from pathlib import Path
-from typing import List, Dict
+from typing import Dict
 from anime_database import AnimeDatabase, Anime, Character, AnimeRanking
-from google import genai
-from google.genai import types
 
 class AnimeCharacterScraper:
     """
@@ -179,7 +177,7 @@ class TrainingDataOrganizer:
     
     def organize_all_characters(self):
         """Organize all characters in database for training"""
-        print(f"\n[📁 ORGANIZING TRAINING DATA]")
+        print("\n[📁 ORGANIZING TRAINING DATA]")
         
         organized_count = 0
         for char_id in self.db.characters.keys():
