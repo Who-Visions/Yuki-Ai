@@ -10,14 +10,11 @@ Steps:
 
 import asyncio
 import os
-import io
-import json
 import re
 from pathlib import Path
 from PIL import Image, ImageDraw
 from google.genai import types
 from google import genai
-from dotenv import load_dotenv
 
 # Config
 # AI Studio API Key (separate quota from Vertex AI)
@@ -68,7 +65,7 @@ async def get_face_bbox(ref_path: Path):
     print("    ⚠️ Failed to detect face, using safe center crop assumption or manual")
     return None
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import ImageFilter
 
 def apply_mask(ref_path: Path, bbox=None):
     """Obscure the face using heavy blur (removes identity but keeps lighting)"""

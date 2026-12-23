@@ -12,7 +12,6 @@ Features:
 
 import asyncio
 import logging
-import time
 import json
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -281,7 +280,7 @@ class YukiKnowledgeBase:
             content += f"\n\nCONSTRUCTION NOTES\n{construction_notes}"
         
         if materials_list:
-            content += f"\n\nMATERIALS LIST\n" + "\n".join(f"- {m}" for m in materials_list)
+            content += "\n\nMATERIALS LIST\n" + "\n".join(f"- {m}" for m in materials_list)
         
         # Save to file
         doc_id = f"guide_{character_name.replace(' ', '_').lower()}"

@@ -25,7 +25,6 @@ import json
 from jikan_client import JikanClient, AnimeData
 from prompt_engineering_system import (
     PromptEngineering,
-    PromptCategory,
     GeneratedPrompt
 )
 
@@ -502,7 +501,7 @@ async def demo():
                 print(f"📊 Quality Score: {platform.prompt_system.score_prompt(generated.prompt)}/1.0\n")
                 
                 # 5. Create cosplay project
-                print(f"🎨 Step 5: Creating cosplay project...")
+                print("🎨 Step 5: Creating cosplay project...")
                 project = await platform.create_cosplay_project(
                     user_id="demo_user_001",
                     character_id=char.mal_id,

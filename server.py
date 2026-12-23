@@ -1,11 +1,9 @@
 import os
-import shutil
 import asyncio
 from fastapi import FastAPI, UploadFile, File, BackgroundTasks, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
-import subprocess
 import uvicorn
 import logging
 from typing import Optional, Dict, Any, List, Union, Literal

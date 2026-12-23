@@ -1,7 +1,6 @@
 import asyncio
 import os
 import aiohttp
-import json
 from pathlib import Path
 from image_gen.v12_5_pipeline import V12_5Pipeline
 
@@ -37,7 +36,7 @@ async def run_halle_batch_bulletproof():
         print(f"❌ No subject images found in {HALLE_DIR}")
         return
 
-    print(f"--- Starting Halle Berry V12.5 BULLETPROOF Batch ---")
+    print("--- Starting Halle Berry V12.5 BULLETPROOF Batch ---")
     
     bypass = False
     
@@ -49,7 +48,7 @@ async def run_halle_batch_bulletproof():
                 
                 # Download
                 if await download_image(session, char_info['url'], ref_path):
-                    print(f"   ✓ Character reference ready.")
+                    print("   ✓ Character reference ready.")
                     
                     # Run Pipeline
                     await pipeline.run(

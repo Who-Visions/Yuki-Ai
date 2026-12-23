@@ -158,7 +158,7 @@ async def expand_landmarks():
         with open(output_path, "w", encoding="utf-8") as f:
             json.dump(expanded_ip, f, indent=2)
         
-        print(f"\n✅ Expansion complete!")
+        print("\n✅ Expansion complete!")
         print(f"   68 landmarks: {len(expansion.get('landmarks_68', []))}")
         print(f"   Neck nodes: {len(expansion.get('neck_nodes', []))}")
         print(f"   Jawline: {expansion.get('jawline_detail', {}).get('chin_shape', 'N/A')}")

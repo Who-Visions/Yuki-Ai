@@ -4,10 +4,8 @@ Stores resources, knowledge, face schemas, and learns from every iteration
 """
 
 from google.cloud import bigquery, storage
-from google.cloud import aiplatform
-from google.cloud.aiplatform.matching_engine import MatchingEngineIndex
 import datetime
-from typing import List, Dict, Optional, Any
+from typing import List, Dict, Optional
 import json
 import hashlib
 from pathlib import Path

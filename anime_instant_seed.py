@@ -5,7 +5,6 @@ Seeds database from static JSON for instant startup (no API calls needed)
 
 import json
 import logging
-from pathlib import Path
 from anime_db import AnimeDatabase
 
 logging.basicConfig(level=logging.INFO, format='%(message)s')
@@ -52,18 +51,18 @@ def seed_from_json(json_path: str = "anime_seed_data.json"):
     db.conn.commit()
     
     stats = db.get_stats()
-    logger.info(f"\n=== ✨ SEED COMPLETE ===")
+    logger.info("\n=== ✨ SEED COMPLETE ===")
     logger.info(f"   ✅ Inserted: {inserted}/{len(anime_data)}")
     logger.info(f"   📊 Total in DB: {stats['total_anime']}")
     
     # Show top 10
     top = db.get_top_anime(10)
-    logger.info(f"\n   🏆 Top 10 Anime:")
+    logger.info("\n   🏆 Top 10 Anime:")
     for anime in top:
         logger.info(f"      {anime['rank']}. {anime['title']} (Score: {anime['score']})")
     
     db.close()
-    logger.info(f"\n   🚀 Database ready for instant queries!")
+    logger.info("\n   🚀 Database ready for instant queries!")
 
 if __name__ == "__main__":
     seed_from_json()

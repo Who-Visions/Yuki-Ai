@@ -95,7 +95,7 @@ class YukiGenderBentTest:
     @retry.Retry(predicate=retry.if_transient_error, initial=2.0, maximum=64.0, timeout=900)
     async def generate_image(self, prompt: str, input_image_path: Path, analysis: dict, save_path: Path):
         """Generate with Gemini 3 Pro Image Preview"""
-        logger.info(f"      🎨 Generating Gender-Bent Image...")
+        logger.info("      🎨 Generating Gender-Bent Image...")
         
         try:
             input_img = Image.open(input_image_path)
@@ -149,7 +149,7 @@ class YukiGenderBentTest:
     async def run(self):
         start_time = time.time()
         
-        logger.info(f"\n=== ⚧️ STARTING GENDER BENT BATCH ===")
+        logger.info("\n=== ⚧️ STARTING GENDER BENT BATCH ===")
         
         # Get Images
         images = list(INPUT_DIR.glob("*.jpg")) + list(INPUT_DIR.glob("*.png"))
@@ -188,7 +188,7 @@ class YukiGenderBentTest:
             logger.info(f"   📸 Input: {img_path.name}")
             
             # PHASE 1: Fast Analysis (Flash)
-            logger.info(f"   ⚡ Analyzing for Gender Swap...")
+            logger.info("   ⚡ Analyzing for Gender Swap...")
             analysis_start = time.time()
             analysis = await self.analyze_dna_features(img_path)
             analysis_time = time.time() - analysis_start
@@ -216,7 +216,7 @@ class YukiGenderBentTest:
         avg_time = total_time / len(targets)
         
         logger.info("\n=== ✨ GENDER BENT BATCH COMPLETE ===")
-        logger.info(f"   📊 Total: 10 Images")
+        logger.info("   📊 Total: 10 Images")
         logger.info(f"   ✅ Successful: {successful}")
         logger.info(f"   ⏱️  Total Time: {total_time:.2f}s ({total_time/60:.2f} min)")
         logger.info(f"   ⚡ Average per image: {avg_time:.2f}s ({avg_time/60:.2f} min)")

@@ -9,7 +9,6 @@ from pathlib import Path
 from google import genai
 from google.genai import types
 from PIL import Image
-import json
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("GeometryCorrector")
@@ -72,7 +71,7 @@ Respond in JSON format:
             
             # Parse response (simplified - in production use structured output)
             analysis_text = response.text
-            logger.info(f"📐 Perspective Analysis Complete")
+            logger.info("📐 Perspective Analysis Complete")
             
             return {
                 "raw_analysis": analysis_text,

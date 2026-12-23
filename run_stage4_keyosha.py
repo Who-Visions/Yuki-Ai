@@ -9,7 +9,6 @@ Features:
 """
 import asyncio
 import json
-import time
 from pathlib import Path
 from datetime import datetime, timedelta
 from typing import Optional, List, Dict
@@ -17,18 +16,16 @@ from typing import Optional, List, Dict
 from google import genai
 from google.genai import types
 from rich.console import Console
-from rich.live import Live
 from rich.table import Table
 from rich.panel import Panel
 from rich.progress import Progress, SpinnerColumn, TextColumn, TimeElapsedColumn
-from rich.layout import Layout
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
 # Add database path
 import sys
 sys.path.append("c:/Yuki_Local")
-from database.schema import Character, AppearanceVariant
+from database.schema import Character
 
 # =============================================================================
 # CONFIG - Vertex AI (NO API KEYS)
@@ -280,13 +277,13 @@ async def run_batch_generation(limit: int = 12, start_index: int = 0):
     all_characters = get_cosplay_characters()[:limit]
     characters = all_characters[start_index:]  # Skip already-rendered
     
-    console.print(f"[green]✓[/green] Identity lock loaded")
+    console.print("[green]✓[/green] Identity lock loaded")
     console.print(f"[green]✓[/green] Subject photos loaded ({len(subject_parts)})")
     console.print(f"[green]✓[/green] Characters loaded ({len(characters)})")
     
     # Initialize Vertex AI client (NO API KEY)
     client = genai.Client(vertexai=True, project=PROJECT_ID, location=LOCATION)
-    console.print(f"[green]✓[/green] Vertex AI client initialized")
+    console.print("[green]✓[/green] Vertex AI client initialized")
     
     # Results tracking
     results = []
@@ -316,7 +313,7 @@ async def run_batch_generation(limit: int = 12, start_index: int = 0):
                 "status": "❌ Failed",
                 "output": "-"
             })
-            console.print(f"[red]❌ Generation failed[/red]")
+            console.print("[red]❌ Generation failed[/red]")
         
         # Delay between requests (except for last one)
         if i < len(characters) - 1:
@@ -331,7 +328,7 @@ async def run_batch_generation(limit: int = 12, start_index: int = 0):
                 console=console,
                 transient=True
             ) as progress:
-                task = progress.add_task(f"[cyan]Waiting for rate limit...", total=DELAY_SECONDS)
+                task = progress.add_task("[cyan]Waiting for rate limit...", total=DELAY_SECONDS)
                 for _ in range(DELAY_SECONDS):
                     await asyncio.sleep(1)
                     progress.update(task, advance=1)

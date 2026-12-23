@@ -5,7 +5,6 @@ Uses gemini-3-pro-image-preview for generation via Vertex AI with delays to avoi
 
 import asyncio
 from pathlib import Path
-from datetime import datetime
 from google import genai
 from google.genai import types
 import json

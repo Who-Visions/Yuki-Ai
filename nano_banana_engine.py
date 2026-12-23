@@ -42,7 +42,7 @@ class NanoBananaEngine:
         Key insight: Provide context research to reduce search overhead
         and let the model focus on image generation
         """
-        print(f"\n[🧠 NANO BANANA] Generating with reasoning layer...")
+        print("\n[🧠 NANO BANANA] Generating with reasoning layer...")
         
         # Build contents array
         contents = []
@@ -339,5 +339,5 @@ if __name__ == "__main__":
         character_name="Dave"
     )
     
-    print(f"\n✅ Generation complete!")
+    print("\n✅ Generation complete!")
     print(json.dumps(result, indent=2))

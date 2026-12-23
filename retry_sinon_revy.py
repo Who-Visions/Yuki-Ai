@@ -7,8 +7,7 @@ from datetime import datetime
 from google import genai
 from google.genai import types
 from rich.console import Console
-from rich.progress import Progress, SpinnerColumn, TextColumn, BarColumn, TimeElapsedColumn
-import subprocess, time, json
+import subprocess, json
 
 console = Console()
 

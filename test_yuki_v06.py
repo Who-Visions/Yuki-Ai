@@ -1,5 +1,4 @@
 from yuki_local import YukiLocal
-import time
 
 def test_yuki_v06():
     print("🦊 Initializing Yuki v0.06-local...")

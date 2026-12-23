@@ -9,11 +9,9 @@ Yuki Cosplay API - Unified Server
 import os
 import uvicorn
 import asyncio
-from fastapi import FastAPI, HTTPException, UploadFile, File, BackgroundTasks, Request, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, HTTPException, UploadFile, File, BackgroundTasks, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from starlette.middleware.base import BaseHTTPMiddleware
 # from yuki_rate_limiter import limiter
-from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from typing import List, Optional, Dict, Any, Union
 import time
@@ -34,7 +32,7 @@ import google.auth
 import google.auth.transport.requests
 import requests
 import firebase_admin
-from firebase_admin import credentials, auth as firebase_auth
+from firebase_admin import credentials
 
 # Initialize Firebase Admin
 try:
@@ -677,7 +675,7 @@ async def reasoning_agent(request: ChatCompletionRequest):
             "Content-Type": "application/json"
         }
         
-        print(f"📡 Sending query to Reasoning Engine...")
+        print("📡 Sending query to Reasoning Engine...")
         
         # Call Reasoning Engine REST endpoint
         response = requests.post(

@@ -10,11 +10,9 @@ This approach:
 
 Requires: pip install insightface onnxruntime-gpu opencv-python
 """
-import os
 import sys
 from pathlib import Path
-from typing import Optional, List
-import json
+from typing import Optional
 
 # Check for required packages
 try:

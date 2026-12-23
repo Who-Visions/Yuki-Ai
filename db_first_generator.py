@@ -90,14 +90,14 @@ class DatabaseFirstGenerator:
             logger.error(f"   ❌ No characters found for year {year} in DB")
             return
         
-        logger.info(f"\n   Characters to generate:")
+        logger.info("\n   Characters to generate:")
         for idx, char in enumerate(characters):
             logger.info(f"      {idx+1}. {char['name']} ({char['anime']})")
         
         # Step 2: Analyze image once (1 API call)
-        logger.info(f"\n   🔬 Analyzing perspective (1 API call)...")
+        logger.info("\n   🔬 Analyzing perspective (1 API call)...")
         corrected = await self.geo_corrector.get_corrected_analysis(input_path)
-        logger.info(f"      ✅ Analysis complete")
+        logger.info("      ✅ Analysis complete")
         
         input_img = Image.open(input_path)
         
@@ -113,7 +113,7 @@ class DatabaseFirstGenerator:
             except Exception as e:
                 logger.error(f"      ❌ Failed: {e}")
         
-        logger.info(f"\n=== ✨ COMPLETE ===")
+        logger.info("\n=== ✨ COMPLETE ===")
         logger.info(f"   ✅ Success: {successful}/{len(characters)}")
         logger.info(f"   📊 Total API calls: {1 + successful} (1 analysis + {successful} generations)")
     

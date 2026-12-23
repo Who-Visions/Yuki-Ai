@@ -1,7 +1,7 @@
 import os
 import json
 from pathlib import Path
-from typing import List, Dict
+from typing import List
 from anime_database import AnimeDatabase, CharacterFaceSchema, CosplayGeneration
 from face_math import FaceMathArchitect
 from tools import generate_cosplay_image
@@ -67,7 +67,7 @@ class CharacterFaceMathProcessor:
     
     def batch_extract_schemas(self, limit: int = None):
         """Extract face schemas for all characters without schemas"""
-        print(f"\n[🔄 BATCH FACE SCHEMA EXTRACTION]")
+        print("\n[🔄 BATCH FACE SCHEMA EXTRACTION]")
         
         characters_to_process = [
             c for c in self.db.characters.values() 
@@ -114,7 +114,7 @@ class CharacterFaceMathProcessor:
         faces = schema.get("faces", [])
         
         if not faces:
-            print(f"  ⚠️ No faces in schema")
+            print("  ⚠️ No faces in schema")
             return []
         
         identity_vector = faces[0].get("identity_vector", {})
@@ -170,7 +170,7 @@ class CharacterFaceMathProcessor:
         """
         Batch generate cosplays for multiple characters
         """
-        print(f"\n[🔄 BATCH COSPLAY GENERATION]")
+        print("\n[🔄 BATCH COSPLAY GENERATION]")
         
         characters_with_schemas = [
             c for c in self.db.characters.values() 

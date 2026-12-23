@@ -72,7 +72,7 @@ async def run_drake_batch_async():
         print(f"❌ No subject images found in {DRAKE_DIR}")
         return
 
-    print(f"--- Starting Drake V12.5 ASYNC Batch ---")
+    print("--- Starting Drake V12.5 ASYNC Batch ---")
     
     # Check if we need to establish the lock first
     # In V12.5 pipeline, the lock path is determined by output_dir and subject_name

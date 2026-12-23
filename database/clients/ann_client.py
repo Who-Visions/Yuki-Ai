@@ -15,7 +15,7 @@ import aiohttp
 import logging
 import time
 import xml.etree.ElementTree as ET
-from typing import List, Dict, Optional, Union
+from typing import List, Optional, Union
 from dataclasses import dataclass
 
 # Configure logging

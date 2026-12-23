@@ -9,7 +9,7 @@ if os.path.exists(p):
         cursor = conn.cursor()
         
         # Check columns of subjects again to be sure
-        cursor.execute(f"PRAGMA table_info(subjects)")
+        cursor.execute("PRAGMA table_info(subjects)")
         cols = cursor.fetchall()
         col_names = [c[1] for c in cols]
         print(f"Columns: {col_names}")

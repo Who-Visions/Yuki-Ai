@@ -18,10 +18,9 @@ import asyncio
 import argparse
 import json
 import re
-import sys
 from pathlib import Path
 from datetime import datetime
-from typing import Optional, List, Dict, Any, Literal
+from typing import Optional, List, Dict, Any
 
 from pydantic import BaseModel, Field
 from google import genai
@@ -224,7 +223,7 @@ async def expand_to_68_points(
     image_parts: List[types.Part]
 ) -> Dict:
     print(f"\n{'='*60}")
-    print(f"⚡ STAGE 2: Gemini 3 Flash - Structured Expansion")
+    print("⚡ STAGE 2: Gemini 3 Flash - Structured Expansion")
     print(f"{ '='*60}")
     
     prompt = f"""FACIAL LANDMARK EXPANSION TASK
@@ -268,7 +267,7 @@ async def deep_analysis_pro(
     image_parts: List[types.Part]
 ) -> Dict:
     print(f"\n{'='*60}")
-    print(f"🧠 STAGE 3: Gemini 3 Pro - Structured Analysis")
+    print("🧠 STAGE 3: Gemini 3 Pro - Structured Analysis")
     print(f"{ '='*60}")
     
     prompt = f"""DEEP IDENTITY ANALYSIS FOR: {subject_name}
@@ -471,7 +470,7 @@ CHARACTER DATABASE ENTRY:
                     final_image_data = part.inline_data.data
         
         if final_image_data:
-            print(f"   ✅ Image generated successfully")
+            print("   ✅ Image generated successfully")
             return final_image_data
     except Exception as e:
         print(f"   ❌ Generation Error: {e}")

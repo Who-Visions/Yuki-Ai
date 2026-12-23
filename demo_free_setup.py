@@ -4,8 +4,6 @@ FREE - Runs entirely locally, no API calls
 Sets up infrastructure but doesn't generate images yet
 """
 
-import os
-import json
 from pathlib import Path
 from google.cloud import bigquery, storage
 import datetime
@@ -68,11 +66,11 @@ class YukiLocalDemo:
         
         try:
             self.bq_client.get_table(table_ref)
-            print(f"  ✓ Table exists: portrait_prompts")
+            print("  ✓ Table exists: portrait_prompts")
         except:
             table = bigquery.Table(table_ref, schema=schema)
             self.bq_client.create_table(table)
-            print(f"  ✓ Created table: portrait_prompts")
+            print("  ✓ Created table: portrait_prompts")
     
     def _create_knowledge_table(self):
         """Create knowledge base table"""
@@ -88,11 +86,11 @@ class YukiLocalDemo:
         
         try:
             self.bq_client.get_table(table_ref)
-            print(f"  ✓ Table exists: knowledge_base")
+            print("  ✓ Table exists: knowledge_base")
         except:
             table = bigquery.Table(table_ref, schema=schema)
             self.bq_client.create_table(table)
-            print(f"  ✓ Created table: knowledge_base")
+            print("  ✓ Created table: knowledge_base")
     
     def _create_face_schema_table(self):
         """Create face schema table"""
@@ -107,11 +105,11 @@ class YukiLocalDemo:
         
         try:
             self.bq_client.get_table(table_ref)
-            print(f"  ✓ Table exists: face_schema_library")
+            print("  ✓ Table exists: face_schema_library")
         except:
             table = bigquery.Table(table_ref, schema=schema)
             self.bq_client.create_table(table)
-            print(f"  ✓ Created table: face_schema_library")
+            print("  ✓ Created table: face_schema_library")
     
     def _create_generations_table(self):
         """Create generations tracking table"""
@@ -126,11 +124,11 @@ class YukiLocalDemo:
         
         try:
             self.bq_client.get_table(table_ref)
-            print(f"  ✓ Table exists: generations")
+            print("  ✓ Table exists: generations")
         except:
             table = bigquery.Table(table_ref, schema=schema)
             self.bq_client.create_table(table)
-            print(f"  ✓ Created table: generations")
+            print("  ✓ Created table: generations")
     
     def setup_gcs_buckets(self):
         """Create GCS buckets - FREE to create"""

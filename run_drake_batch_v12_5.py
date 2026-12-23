@@ -1,7 +1,6 @@
 import asyncio
 import os
 import aiohttp
-import json
 from pathlib import Path
 from image_gen.v12_5_pipeline import V12_5Pipeline
 
@@ -37,7 +36,7 @@ async def run_drake_batch():
         print(f"❌ No subject images found in {DRAKE_DIR}")
         return
 
-    print(f"--- Starting Drake V12.5 'Loser Characters' Batch ---")
+    print("--- Starting Drake V12.5 'Loser Characters' Batch ---")
     
     bypass = False
     
@@ -49,7 +48,7 @@ async def run_drake_batch():
                 
                 # Download
                 if await download_image(session, char_info['url'], ref_path):
-                    print(f"   ✓ Character reference ready.")
+                    print("   ✓ Character reference ready.")
                     
                     # Run Pipeline with REALISM ENFORCEMENT
                     target = f"{char_info['name']} from {char_info['anime']} (Live Action Cosplay, Hyper-Realistic)"

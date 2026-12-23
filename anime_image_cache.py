@@ -119,7 +119,7 @@ async def cache_all_anime_images():
     await cache.cache_batch(large_urls, max_concurrent=10)
     
     stats = cache.get_stats()
-    logger.info(f"\n=== ✨ CACHING COMPLETE ===")
+    logger.info("\n=== ✨ CACHING COMPLETE ===")
     logger.info(f"   📁 Total Images: {stats['total_images']}")
     logger.info(f"   💾 Total Size: {stats['total_size_mb']:.2f} MB")
     
@@ -136,6 +136,6 @@ if __name__ == "__main__":
         # Show stats
         cache = ImageCache()
         stats = cache.get_stats()
-        print(f"Image Cache Stats:")
+        print("Image Cache Stats:")
         print(f"  Total Images: {stats['total_images']}")
         print(f"  Total Size: {stats['total_size_mb']:.2f} MB")

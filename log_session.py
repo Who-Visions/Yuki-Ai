@@ -162,10 +162,10 @@ class SessionLogger:
         errors = self.client.insert_rows_json(table_ref, [session_data])
         
         if not errors:
-            print(f"\n✅ Session logged to BigQuery!")
+            print("\n✅ Session logged to BigQuery!")
             print(f"   Session ID: {self.session_id}")
             print(f"   Files created: {len(files_created)}")
-            print(f"   Credits used: $0")
+            print("   Credits used: $0")
         else:
             print(f"\n❌ Error logging session: {errors}")
         
@@ -320,7 +320,7 @@ Built a complete, production-ready, cloud-native cosplay generation platform:
         with open("c:/Yuki_Local/SESSION_SUMMARY.md", "w", encoding="utf-8") as f:
             f.write(report)
         
-        print(f"\n✅ Summary report saved: SESSION_SUMMARY.md")
+        print("\n✅ Summary report saved: SESSION_SUMMARY.md")
         
         return report
 

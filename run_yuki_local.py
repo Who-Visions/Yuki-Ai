@@ -2,12 +2,7 @@ from yuki_local import YukiLocal
 from rich.console import Console
 from rich.panel import Panel
 from rich.markdown import Markdown
-from rich.prompt import Prompt
 from rich.theme import Theme
-from rich.layout import Layout
-from rich.live import Live
-import sys
-import time
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # VISUAL CONFIGURATION

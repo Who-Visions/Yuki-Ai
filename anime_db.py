@@ -8,7 +8,7 @@ import sqlite3
 import logging
 from datetime import datetime
 from pathlib import Path
-from typing import List, Optional, Dict, Any
+from typing import List, Optional, Dict
 from jikan_client import JikanClient, AnimeData
 
 logging.basicConfig(level=logging.INFO, format='%(message)s')
@@ -279,7 +279,7 @@ async def seed_database(target_count: int = 300):
                     break
     
     stats = db.get_stats()
-    logger.info(f"\n=== ✨ SEEDING COMPLETE ===")
+    logger.info("\n=== ✨ SEEDING COMPLETE ===")
     logger.info(f"   📊 Total Anime: {stats['total_anime']}")
     logger.info(f"   📡 Currently Airing: {stats['airing_anime']}")
     
@@ -341,7 +341,7 @@ if __name__ == "__main__":
         
         # Show top 10
         top = db.get_top_anime(10)
-        print(f"\nTop 10 Anime:")
+        print("\nTop 10 Anime:")
         for anime in top:
             print(f"  {anime['rank']}. {anime['title']} (Score: {anime['score']})")
         

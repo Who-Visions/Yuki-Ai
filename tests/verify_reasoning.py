@@ -1,5 +1,4 @@
 
-import json
 import requests
 
 URL = "http://localhost:8080/v1/reasoning"
@@ -12,7 +11,7 @@ def test_reasoning_engine():
         ]
     }
 
-    print(f"\n📡 Testing Vertex AI Reasoning Engine Integration...")
+    print("\n📡 Testing Vertex AI Reasoning Engine Integration...")
     
     try:
         # Note: This requires the server to be running on 8080
@@ -20,7 +19,7 @@ def test_reasoning_engine():
         
         if response.status_code == 200:
             result = response.json()
-            print(f"✅ SUCCESS: Reasoning Engine Responded!")
+            print("✅ SUCCESS: Reasoning Engine Responded!")
             print(f"💬 Response: {result['choices'][0]['message']['content']}")
         else:
             print(f"❌ ERROR: Status {response.status_code}")

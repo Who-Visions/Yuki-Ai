@@ -87,7 +87,7 @@ class GlibatreePromptGenerator:
         prompt = f"Side by side {spec.medium.value} of a closeup face, and full body character design, of {spec.character_name} from {spec.anime_title}. "
         prompt += f"Left side: {closeup_desc}. "
         prompt += f"Right side: {fullbody_desc}, "
-        prompt += f"from head to toe fully visible. "
+        prompt += "from head to toe fully visible. "
         prompt += f"{spec.background_color}. "
         prompt += f"{spec.art_style}"
         

@@ -6,7 +6,6 @@ Cosplay Preview Architect | Nine-Tailed Snow Fox
 
 import vertexai
 from vertexai.preview import reasoning_engines
-import os
 from datetime import datetime, timezone
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -27,6 +26,16 @@ vertexai.init(project=PROJECT_ID, location=LOCATION, staging_bucket=STAGING_BUCK
 def get_current_time() -> str:
     """Returns the current time in UTC."""
     return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+
+
+class Yuki:
+    """Yuki as a Vertex AI Reasoning Engine: set_up() builds the client, query() answers."""
+
+    def __init__(self, model_name: str = MODEL):
+        self.model_name = model_name
+        self.tools = [get_current_time]
+        self.client = None
+
     def set_up(self):
         """Initialize Gemini client on startup."""
         from google import genai
@@ -137,10 +146,15 @@ Your job is to:
         }
 
 
+def deploy():
+    """Test Yuki locally, then deploy her to Vertex AI Agent Engine."""
+    print("[1/3] Testing locally...")
     yuki = Yuki()
     yuki.set_up()
     test_result = yuki.query("Hello")
-    print(f"      ✓ Local test passed")
+    if test_result.get("status") == "error":
+        raise SystemExit(f"      ✗ Local test failed: {test_result['output']}")
+    print("      ✓ Local test passed")
     
     # Deploy
     print("[2/3] Deploying to Vertex AI Agent Engine...")

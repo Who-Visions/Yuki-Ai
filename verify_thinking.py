@@ -1,7 +1,6 @@
 
 import json
 import requests
-import time
 
 URL = "http://localhost:8080/v1/chat/completions"
 
