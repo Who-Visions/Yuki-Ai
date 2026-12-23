@@ -1,38 +1,59 @@
 """
-Yuki local bridge (127.0.0.1:8080) for yuki-app.
+Yuki local bridge (127.0.0.1:8093 by default, YUKI_BRIDGE_PORT) for yuki-app.
 
   POST /v1/chat/completions  free smart-router chain, OpenAI-compatible reply
        1) NVIDIA NIM   2) OpenRouter :free   3) Gemini free-tier keys (2.5-flash)
        Vertex / the paid Gemini key are never used for chat.
   POST /generate             multipart (file, prompt) -> Vertex gemini-nano-banana-3
-       (2K, 3:4, credit project via ADC) -> saved in Cosplay_Lab\\Renders, served on :8083
+       (2K, 3:4, credit project via ADC) -> saved in Cosplay_Lab/Renders, served at /renders
   GET  /health
 
 Keys come from the keymaker at startup, never from env (a stale env var shadows
 the vault: keymaker.get_secret reads os.environ first, so they are popped).
 
-Needs NouGen (keymaker + tools/vertex_image.py) at NOUGEN_DIR; serve RENDERS on :8083.
+Needs NouGen's keymaker (src/nougen_shards) and tools/vertex_image.py + vertex_lane.py. They are found
+by searching NOUGEN_DIR and the usual checkouts (see _nougen_roots); renders are served at /renders.
 Run:  python api/yuki_local_bridge.py
 """
 import json, os, re, sys, time, uuid, shutil, tempfile, urllib.request, urllib.error
 
 HOME = os.path.expanduser("~")
-NOUGEN = os.environ.get("NOUGEN_DIR") or os.path.join(HOME, "Outpost", "NouGen")  # keymaker + vertex_image.py live here
-sys.path.insert(0, os.path.join(NOUGEN, "src"))
-sys.path.insert(0, os.path.join(NOUGEN, "tools"))
+def _nougen_roots():
+    """Existing dirs that may hold src/nougen_shards or tools/vertex_*.py, NOUGEN_DIR first."""
+    obs = os.path.join(HOME, "The Observatory", "NouGen")
+    cands = [os.environ.get("NOUGEN_DIR"), os.path.join(HOME, "Outpost", "NouGen"),
+             os.path.join(HOME, ".nougen"), os.path.join(HOME, ".nougen", "yuki-site-main"),
+             os.path.join(obs, "nougenshards")]
+    return [c for c in cands if c and os.path.isdir(c)]
+
+
+def _find(rel):
+    """First root containing rel, or None."""
+    return next((r for r in _nougen_roots() if os.path.exists(os.path.join(r, rel))), None)
+
+
+# Each piece is looked up on its own: keymaker, vertex_lane and vertex_image need not share one checkout.
+for _rel, _sub in (("tools/vertex_image.py", "tools"), ("tools/vertex_lane.py", "tools"),
+                   ("src/nougen_shards", "src")):
+    _root = _find(_rel)
+    if _root and os.path.join(_root, _sub) not in sys.path:
+        sys.path.append(os.path.join(_root, _sub))
+NOUGEN = _find("src/nougen_shards") or "(not found)"
 os.environ["NOUGEN_VAULT_DIR"] = os.path.join(HOME, ".nougen", "shards")
 os.environ["NOUGEN_SECRETS_VAULT_DIR"] = os.path.join(HOME, ".nougen", "secrets")
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RENDERS = os.environ.get("YUKI_RENDERS_DIR") or os.path.join(REPO, "Cosplay_Lab", "Renders")
-RENDER_URL = "http://127.0.0.1:8083"
-PORT = int(os.environ.get("YUKI_BRIDGE_PORT", "8080"))
+# 8080 is NouGenFlix on phoebus; the bridge defaults to 8093 and serves its own renders.
+PORT = int(os.environ.get("YUKI_BRIDGE_PORT", "8093"))
+RENDER_URL = f"http://127.0.0.1:{PORT}/renders"
 ORIGINS = ["http://localhost:8081", "http://127.0.0.1:8081"]
 
 from typing import List, Optional
 from fastapi import FastAPI, File, Form, UploadFile, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 _SECRETS = {}
 
@@ -73,6 +94,8 @@ SYSTEM = (
 
 app = FastAPI(title="Yuki local bridge")
 app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["*"], allow_headers=["*"])
+os.makedirs(RENDERS, exist_ok=True)
+app.mount("/renders", StaticFiles(directory=RENDERS), name="renders")
 MAX_REFS = int(os.environ.get("YUKI_MAX_REFS") or 4)  # nb3 takes up to 4 character refs
 MAX_UPLOAD = int(os.environ.get("YUKI_MAX_UPLOAD_BYTES") or 15 * 1024 * 1024)
 
@@ -218,7 +241,8 @@ def _structured(text, has_image, user_text):
 
 @app.get("/health")
 def health():
-    return {"ok": True, "chat_chain": [c[0] for c in CHAIN], "render_dir": RENDERS}
+    return {"ok": True, "chat_chain": [c[0] for c in CHAIN], "render_dir": RENDERS, "nougen": NOUGEN,
+            "vertex_image": bool(_find("tools/vertex_image.py"))}
 
 
 @app.post("/v1/chat/completions")
