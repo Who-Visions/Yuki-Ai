@@ -359,9 +359,10 @@ export default function ResultScreen() {
                         {
                             role: "user",
                             content: [
-                                // A chosen chip is stated to Yuki too, so she renders and writes the prompt for that style.
+                                // A chosen chip is stated to Yuki first: the bridge takes the earliest style named,
+                                // so the chip wins over any style word in the typed prompt.
                                 { type: "text", text: renderStyle === 'auto' ? currentPrompt
-                                    : `${currentPrompt}\n(render style: ${styleLabel})` },
+                                    : `(render style: ${styleLabel})\n${currentPrompt}` },
                                 ...imageParts
                             ]
                         }
